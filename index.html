@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дом 100 м² из газобетона под ключ — Екатеринбург и до 50 км | BC-RISE</title>
+<meta name="description" content="Дом 100 м² из газобетона под ключ или в тёплом контуре, Екатеринбург и до 50 км. Фундамент выбираем по грунту участка. Ответьте на 5 вопросов, смету пришлём в Telegram или MAX.">
+<meta name="theme-color" content="#F4F3EF">
+<link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="preload" href="assets/js/scene3d.js?v=5" as="script" fetchpriority="low">
+<link rel="icon" href="assets/img/logo-mark.png">
+</head>
+<body>
+<a class="skip" href="#quiz">К расчёту</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="#top" aria-label="BC-RISE, дома из газобетона">
+      <img src="assets/img/logo-mark.png" width="28" height="20" alt="">
+      <span class="brand__name">BC-RISE</span>
+      <span class="brand__sep" aria-hidden="true"></span>
+      <span class="brand__sub">Дома из газобетона</span>
+    </a>
+    <a class="top__phone" href="tel:+73433821692" data-goal="call_header">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.6 2.5 4.3 3.2c-.8.3-1.3 1.1-1.2 2 .6 5.6 5.1 10.1 10.7 10.7.9.1 1.7-.4 2-1.2l.7-2.3-3.4-1.8-1.6 1.6a8.6 8.6 0 0 1-4-4l1.6-1.6z"/></svg>
+      <span>+7 (343) 382-16-92</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ 1. ПЕРВЫЙ ЭКРАН = КВИЗ ============ -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero__grid">
+    <div class="hero__head">
+      <h1 id="h1">Дом 100&nbsp;м² из&nbsp;газобетона под&nbsp;ключ</h1>
+      <p class="hero__lead"><span class="d-only">Ответьте на&nbsp;5&nbsp;вопросов о&nbsp;площади, грунте и&nbsp;участке. Смету пришлём в&nbsp;Telegram или MAX.</span><span class="m-only">Екатеринбург и&nbsp;до&nbsp;50&nbsp;км. Строит промышленный подрядчик BC-RISE.</span></p>
+      <p class="hero__meta"><span>Екатеринбург и&nbsp;до&nbsp;50&nbsp;км</span><span>Строит промышленный подрядчик BC-RISE</span></p>
+    </div>
+
+    <!-- Живая сводка: 3D-дом собирается по ответам -->
+    <aside class="house" aria-label="Ваш дом: визуализация по ответам">
+      <div class="house__card">
+        <div class="house__bar">
+          <span class="house__title">Ваш дом</span>
+          <span class="house__chips" id="houseChips" aria-hidden="true"></span>
+          <span class="house__state" id="houseState">участок</span>
+        </div>
+        <div class="h3d" id="h3d" role="img" aria-label="Дом из газобетона собирается по этапам по мере ответов">
+          <div class="h3d__cap" id="h3dCap" aria-hidden="true"><span class="h3d__k" id="h3dK">00 · Участок</span><span class="h3d__b" id="h3dB"></span><span class="h3d__t" id="h3dT">Контур дома 12,4 × 10 м</span><span class="h3d__bar"><i id="h3dBar"></i></span></div>
+          <span class="h3d__hint" id="h3dHint" aria-hidden="true">Дом можно покрутить</span>
+          <span class="h3d__load" id="h3dLoad" aria-hidden="true"></span>
+        </div>
+        <dl class="stamp" id="stamp">
+          <div class="stamp__head"><span>Дом из газобетона</span><span>Лист 1 · <b id="stampCount">0</b>/5</span></div>
+          <div class="stamp__row" data-k="area"><dt>Площадь</dt><dd>—</dd></div>
+          <div class="stamp__row" data-k="base"><dt>Фундамент</dt><dd>—</dd></div>
+          <div class="stamp__row" data-k="pack"><dt>Готовность</dt><dd>—</dd></div>
+          <div class="stamp__row" data-k="site"><dt>Участок</dt><dd>—</dd></div>
+          <div class="stamp__row" data-k="start"><dt>Старт</dt><dd>—</dd></div>
+        </dl>
+        <p class="house__note">Визуализация по вашим ответам, это не&nbsp;проект дома. Планировка «Дом 100»: 12,4&nbsp;×&nbsp;10&nbsp;м.</p>
+      </div>
+    </aside>
+
+    <!-- Квиз -->
+    <div class="quiz" id="quiz" tabindex="-1">
+      <div class="quiz__card" id="quizCard">
+        <div class="quiz__top">
+          <button class="quiz__back" id="qBack" type="button" aria-label="Назад" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+          </button>
+          <span class="quiz__count" id="qCount"><b>01</b>&thinsp;/&thinsp;05</span>
+          <ol class="quiz__progress" id="qProgress" aria-hidden="true">
+            <li></li><li></li><li></li><li></li><li></li>
+          </ol>
+        </div>
+        <div class="quiz__viewport" id="qViewport" aria-live="polite">
+          <!-- шаги рендерит assets/js/app.js; без JS видна подсказка ниже -->
+          <noscript><p class="quiz__noscript">Расчёт работает с включённым JavaScript. Позвоните: <a href="tel:+73433821692">+7 (343) 382-16-92</a></p></noscript>
+        </div>
+        <p class="quiz__foot">Телефон не&nbsp;спрашиваем. Ответы уйдут одним сообщением, когда вы&nbsp;сами нажмёте «Отправить» в&nbsp;мессенджере.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. КТО СТРОИТ ============ -->
+<section class="sec who" aria-labelledby="whoH">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="kicker">Кто строит</p>
+      <h2 id="whoH">Ваш дом построят те&nbsp;же бригады, что работают с&nbsp;металлоконструкциями на&nbsp;высоте*</h2>
+    </div>
+    <div class="who__grid">
+      <div class="who__text">
+        <p>BC-RISE&nbsp;— промышленный подрядчик: металлоконструкции, высотные работы, огнезащита.</p>
+        <p>Частных домов мы&nbsp;ещё не&nbsp;строили. Проверить нас можно так:</p>
+        <ol class="rules">
+          <li><span class="rules__n">01</span><div><b>Акт после каждого этапа, фото до&nbsp;закрытия</b><p>Следующий этап начинаем, когда вы&nbsp;подписали акт предыдущего. Арматуру фундамента и&nbsp;армопояса фотографируем, пока её&nbsp;не&nbsp;залили. Если пойдёт трещина, по&nbsp;фото будет видно, что внутри фундамента и&nbsp;стен.*</p></div></li>
+          <li><span class="rules__n">02</span><div><b>ИП зарегистрирован в&nbsp;2010&nbsp;году</b><p>Договор на&nbsp;дом заключает ИП Власов Илья Петрович, он&nbsp;работает под маркой BC-RISE.* ОГРНИП 310745629100032, проверка&nbsp;— на&nbsp;egrul.nalog.ru.</p></div></li>
+          <li><span class="rules__n">03</span><div><b>Ремонт трубы на&nbsp;работающем заводе</b><p>Отремонтировали ствол дымовой трубы Алапаевского молочного завода. Завод в&nbsp;это время работал.*</p></div></li>
+          <li><span class="rules__n">04</span><div><b>Офис в&nbsp;Екатеринбурге</b><p>Шейнкмана, 10, 6&nbsp;этаж. Смету и&nbsp;договор можно обсудить там лично.*</p></div></li>
+        </ol>
+        <p class="who__fn"><span class="ph">* [ПОДТВЕРДИТЬ у&nbsp;заказчика: заголовок&nbsp;— те&nbsp;же бригады; 01&nbsp;— внести в&nbsp;договор; 02&nbsp;— связь ИП и&nbsp;BC-RISE; 03&nbsp;и&nbsp;04&nbsp;— данные с&nbsp;bc-rise.ru]</span></p>
+      </div>
+      <figure class="who__ph who__ph--a">
+        <img src="assets/img/obj-steel-960.webp" srcset="assets/img/obj-steel-480.webp 480w, assets/img/obj-steel-960.webp 944w" sizes="(min-width: 960px) 34vw, 92vw" width="944" height="563" alt="Монтажник на высоте окрашивает металлоконструкции" loading="lazy" decoding="async">
+        <figcaption>Бригада BC-RISE: окраска металлоконструкций на&nbsp;высоте</figcaption>
+      </figure>
+      <figure class="who__ph who__ph--b">
+        <img src="assets/img/obj-facade-960.webp" srcset="assets/img/obj-facade-480.webp 480w, assets/img/obj-facade-960.webp 800w" sizes="(min-width: 960px) 22vw, 92vw" width="800" height="449" alt="Промышленный альпинист на фасаде здания" loading="lazy" decoding="async">
+        <figcaption>Бригада BC-RISE: высотные работы на&nbsp;фасаде</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. ИЗ ЧЕГО ДОМ ============ -->
+<section class="sec spec" aria-labelledby="specH">
+  <div class="wrap spec__grid">
+    <div class="sec__head">
+      <p class="kicker">Из чего строим</p>
+      <h2 id="specH">Фундамент&nbsp;— по&nbsp;грунту, стены&nbsp;— газоблок, кровля&nbsp;— металл</h2>
+      <p class="sec__lead">Есть отчёт о&nbsp;геологии участка? Пришлите его в&nbsp;чат вместе с&nbsp;ответами, по&nbsp;нему и&nbsp;выберем фундамент.</p>
+    </div>
+    <div class="spec__table" role="list">
+      <div class="spec__row" role="listitem">
+        <svg class="spec__ico" viewBox="0 0 64 40" aria-hidden="true"><path class="g" d="M2 16h60"/><rect x="8" y="10" width="48" height="8" class="d"/><path class="t" d="M14 18v18M26 18v18M38 18v18M50 18v18"/></svg>
+        <span class="spec__k">Фундамент</span>
+        <span class="spec__v">УШП (утеплённая плита), буронабивные сваи с&nbsp;ростверком или забивные сваи</span>
+      </div>
+      <div class="spec__row" role="listitem">
+        <svg class="spec__ico" viewBox="0 0 64 40" aria-hidden="true"><path class="t" d="M4 8h56v28H4zM4 17h56M4 26h56M20 8v9M40 8v9M12 17v9M32 17v9M52 17v9M20 26v10M40 26v10"/></svg>
+        <span class="spec__k">Стены</span>
+        <span class="spec__v">Газобетонный блок</span>
+      </div>
+      <div class="spec__row" role="listitem">
+        <svg class="spec__ico" viewBox="0 0 64 40" aria-hidden="true"><path class="d" d="M4 30 32 8l28 22-4 0L32 13 8 30z"/><path class="t" d="M14 23l2 2.5M22 17l2 2.5M42 17l-2 2.5M50 23l-2 2.5"/></svg>
+        <span class="spec__k">Кровля</span>
+        <span class="spec__v">Металл</span>
+      </div>
+      <div class="spec__row" role="listitem">
+        <svg class="spec__ico" viewBox="0 0 64 40" aria-hidden="true"><rect x="10" y="4" width="14" height="32" class="t"/><rect x="24" y="4" width="10" height="32" class="y"/><rect x="34" y="4" width="4" height="32" class="d"/></svg>
+        <span class="spec__k">Фасад</span>
+        <span class="spec__v">Утеплитель и&nbsp;штукатурка</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. FAQ ============ -->
+<section class="sec faq" aria-labelledby="faqH">
+  <div class="wrap faq__grid">
+    <div class="sec__head">
+      <p class="kicker">Вопросы</p>
+      <h2 id="faqH">Цена, ипотека, участок</h2>
+    </div>
+    <div class="faq__list">
+      <details class="qa"><summary>Сколько стоит дом 100&nbsp;м²?<i aria-hidden="true"></i></summary>
+        <div class="qa__a"><p><span class="ph">[ПОДТВЕРДИТЬ: от&nbsp;8 до&nbsp;12&nbsp;млн&nbsp;₽? за&nbsp;тёплый контур или под&nbsp;ключ?]</span> Точная сумма зависит от&nbsp;фундамента (плита или сваи) и&nbsp;от&nbsp;того, нужна&nbsp;ли отделка.</p></div></details>
+      <details class="qa"><summary>Можно построить в&nbsp;ипотеку?<i aria-hidden="true"></i></summary>
+        <div class="qa__a"><p>Пока нет. Для ипотеки со&nbsp;счётом эскроу банк должен аккредитовать подрядчика. Аккредитацию BC-RISE оформляет <span class="ph">[ПОДТВЕРДИТЬ: в&nbsp;каком банке и&nbsp;к&nbsp;какому сроку]</span>. Строить за&nbsp;свои деньги или маткапитал можно уже сейчас <span class="ph">[ПОДТВЕРДИТЬ: маткапитал]</span>.</p></div></details>
+      <details class="qa"><summary>Участка ещё нет. Есть смысл считать?<i aria-hidden="true"></i></summary>
+        <div class="qa__a"><p>Да. Стены, кровлю и&nbsp;фасад посчитаем по&nbsp;площади и&nbsp;готовности. Фундамент добавим в&nbsp;смету, когда появится участок.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. ФИНАЛЬНЫЙ ПРИЗЫВ ============ -->
+<section class="end" aria-labelledby="endH">
+  <div class="wrap end__in">
+    <div>
+      <h2 id="endH">Ответьте на&nbsp;5&nbsp;вопросов. Смету пришлём в&nbsp;Telegram или MAX</h2>
+      <p>Телефон не&nbsp;спрашиваем. Сообщение уходит, когда вы&nbsp;сами нажмёте «Отправить».</p>
+    </div>
+    <div class="end__act">
+      <a class="btn btn--y" href="#quiz" data-to-quiz>Ответить на&nbsp;5&nbsp;вопросов
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
+      <a class="btn btn--line" href="tel:+73433821692" data-goal="call_end">+7 (343) 382-16-92</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <b>BC-RISE</b><br>
+      Индивидуальный предприниматель Власов Илья Петрович<br>
+      ИНН 744406150538 · ОГРНИП 310745629100032<br>
+      Адрес регистрации: <span class="ph">[ЮРАДРЕС]</span>
+    </div>
+    <div>
+      <a href="tel:+73433821692">+7 (343) 382-16-92</a><br>
+      <a href="#" data-msg="tg">Telegram</a> · <a href="#" data-msg="max">MAX</a><br>
+      <a href="#" class="muted">Политика конфиденциальности</a> <span class="ph">[ССЫЛКА]</span>
+    </div>
+    <p class="foot__small">Информация на&nbsp;сайте&nbsp;— не&nbsp;публичная оферта.</p>
+  </div>
+</footer>
+
+<!-- мобильная липкая кнопка: появляется, когда квиз ушёл из вида -->
+<div class="dock" id="dock" aria-hidden="true">
+  <a class="btn btn--y" href="#quiz" data-to-quiz tabindex="-1">Рассчитать дом</a>
+  <a class="dock__call" href="tel:+73433821692" aria-label="Позвонить" tabindex="-1" data-goal="call_dock">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.6 2.5 4.3 3.2c-.8.3-1.3 1.1-1.2 2 .6 5.6 5.1 10.1 10.7 10.7.9.1 1.7-.4 2-1.2l.7-2.3-3.4-1.8-1.6 1.6a8.6 8.6 0 0 1-4-4l1.6-1.6z"/></svg>
+  </a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/js/app.js?v=5" defer></script>
+</body>
+</html>
