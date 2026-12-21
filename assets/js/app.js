@@ -126,7 +126,7 @@
     return o
   }
   function sceneTargets(a, final) {
-    var t = { mark: 0, fam: 0, famGo: 0, truckIn: 0, truckOut: 0, gold: 0, door: 0, life: 0, dig: 0, yard: 0, sand: 0, xps: 0, piles: 0, grill: 0, slab: 0, floor: 0, walls: 0, lintel: 0, belt: 0, gable: 0,
+    var t = { mark: 0, fam: 0, famGo: 0, truckIn: 0, truckOut: 0, gold: 0, door: 0, wopen: 0, life: 0, dig: 0, yard: 0, sand: 0, xps: 0, piles: 0, grill: 0, slab: 0, floor: 0, walls: 0, lintel: 0, belt: 0, gable: 0,
       rafters: 0, metal: 0, win: 0, plaster: 0, porch: 0, deck: 0, lawn: 0, path: 0, fence: 0, trees: 0, season: 0, dusk: 0, light: 0,
       snow: 0, autumn: 0, spring: 0 }
     t.fam = 1                            // семья с машиной на участке с первого кадра
@@ -154,7 +154,7 @@
       // финалы по ТЗ: зима — ранние сумерки с подсветкой террасы; весна — ясный день; лето/осень/без срока — тёплое послеобеденное солнце, дверь открыта
       t.life = 1
       if (a.start === 'winter') { t.dusk = 0.9; t.light = 1 }
-      else if (a.start === 'spring') { t.dusk = 0; t.light = 0 }
+      else if (a.start === 'spring') { t.dusk = 0; t.light = 0; t.wopen = 1 }   // весной распахиваются окна на террасу
       else { t.gold = a.start === 'nodate' ? 0 : 1; t.light = 0; t.door = a.pack === 'warm' ? 0 : 1 }
     }
     return t
@@ -264,7 +264,7 @@
     if (h3dEl.classList.contains('is-fallback')) return
     h3dEl.classList.add('is-fallback')
     var pic = document.createElement('picture')
-    pic.innerHTML = '<source srcset="assets/img/house-final.webp?v=8" type="image/webp"><img class="h3d__fallback" src="assets/img/house-final.png?v=8" alt="Дом из газобетона под ключ: визуализация" width="1080" height="900" decoding="async">'
+    pic.innerHTML = '<source srcset="assets/img/house-final.webp?v=9" type="image/webp"><img class="h3d__fallback" src="assets/img/house-final.png?v=9" alt="Дом из газобетона под ключ: визуализация" width="1080" height="900" decoding="async">'
     h3dEl.insertBefore(pic, h3dEl.firstChild)
     $('#h3dHint').style.display = 'none'
     placeCap()
@@ -274,7 +274,7 @@
     var save = navigator.connection && navigator.connection.saveData
     if (!hasWebGL() || save || qs.get('nogl')) { fallback(); return }
     var sc = document.createElement('script')
-    sc.src = 'assets/js/scene3d.js?v=8'
+    sc.src = 'assets/js/scene3d.js?v=9'
     sc.async = true
     sc.onload = function () {
       try {
