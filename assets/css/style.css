@@ -519,7 +519,7 @@ h1 {
 .h3d__bar { display: block; height: 2px; margin-top: 3px; background: rgba(22,23,26,.08); border-radius: 2px; overflow: hidden; opacity: 0; transition: opacity .3s; }
 .h3d__bar i { display: block; height: 100%; background: var(--y); transform-origin: 0 50%; transform: scaleX(0); }
 .h3d__cap.is-building .h3d__bar { opacity: 1; }
-.h3d.q-low::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(10,14,22,.28) 100%); }
+.h3d.q-low::after, .h3d.no-post::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(10,14,22,.28) 100%); }
 .h3d.is-dusk .h3d__hint { background: rgba(20,24,34,.45); color: rgba(255,255,255,.8); }
 
 /* v3d: телефон ≤ 768 px — плашка этапа в шапке «Ваш дом» (две строки), канвас свободен; прогресс — линия по низу шапки */

@@ -109,7 +109,7 @@
 
   /* ---------- 3D-дом: мост квиз → сцена ---------- */
   // Сцена показывает ответы пройденных шагов. «Назад» = откат стройки.
-  // Подпись этапа меняется, когда этап реально достроен (событие сцены), а не в момент ответа.
+  // Подпись этапа — то, что сцена строит сейчас (события start/done очереди), а не текущий вопрос.
   var h3dEl = $('#h3d')
   var scene = null
   var builtLevel = 0      // сколько шагов достроено в сцене: 0..5, 6 = финал
@@ -129,10 +129,11 @@
     var t = { mark: 0, fam: 0, famGo: 0, truckIn: 0, truckOut: 0, gold: 0, door: 0, life: 0, dig: 0, yard: 0, sand: 0, xps: 0, piles: 0, grill: 0, slab: 0, floor: 0, walls: 0, lintel: 0, belt: 0, gable: 0,
       rafters: 0, metal: 0, win: 0, plaster: 0, porch: 0, deck: 0, lawn: 0, path: 0, fence: 0, trees: 0, season: 0, dusk: 0, light: 0,
       snow: 0, autumn: 0, spring: 0 }
-    if (a.area) { t.mark = 1; t.fam = 1 }   // семья стоит у разметки и показывает масштаб
+    t.fam = 1                            // семья с машиной на участке с первого кадра
+    if (a.area) t.mark = 1
     if (a.base) {
       t.dig = 1
-      t.famGo = 1      // семья уходит со стройки
+      t.famGo = 1      // семья садится в машину и уезжает
       t.truckIn = 1    // приезжает КМУ с газоблоком
       t.yard = a.site ? 0 : 1   // стройплощадка исчезает, когда дошли до благоустройства
       if (a.base === 'piles') { t.piles = 1; t.grill = 1; t.floor = 1 } else { t.sand = 1; t.slab = 1; if (a.base === 'ushp') t.xps = 1 }
@@ -220,6 +221,11 @@
       $('#h3dBar').style.transform = 'scaleX(' + Math.max(0.02, Math.min(1, ev.p)).toFixed(3) + ')'
       return
     }
+    if (ev.type === 'start') {   // подпись — этап, который сейчас строится (очередь), а не текущий вопрос
+      builtLevel = GROUP_LEVEL[ev.group] || 0
+      renderCaption()
+      return
+    }
     if (ev.type === 'done') {
       builtLevel = GROUP_LEVEL[ev.group] || 0
       renderCaption()
@@ -258,7 +264,7 @@
     if (h3dEl.classList.contains('is-fallback')) return
     h3dEl.classList.add('is-fallback')
     var pic = document.createElement('picture')
-    pic.innerHTML = '<source srcset="assets/img/house-final.webp?v=6" type="image/webp"><img class="h3d__fallback" src="assets/img/house-final.png?v=6" alt="Дом из газобетона под ключ: визуализация" width="1080" height="900" decoding="async">'
+    pic.innerHTML = '<source srcset="assets/img/house-final.webp?v=7" type="image/webp"><img class="h3d__fallback" src="assets/img/house-final.png?v=7" alt="Дом из газобетона под ключ: визуализация" width="1080" height="900" decoding="async">'
     h3dEl.insertBefore(pic, h3dEl.firstChild)
     $('#h3dHint').style.display = 'none'
     placeCap()
@@ -268,7 +274,7 @@
     var save = navigator.connection && navigator.connection.saveData
     if (!hasWebGL() || save || qs.get('nogl')) { fallback(); return }
     var sc = document.createElement('script')
-    sc.src = 'assets/js/scene3d.js?v=6'
+    sc.src = 'assets/js/scene3d.js?v=7'
     sc.async = true
     sc.onload = function () {
       try {
