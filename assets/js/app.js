@@ -146,15 +146,15 @@
     if (a.start) {
       t.season = 1
       t.snow = a.start === 'winter' ? 1 : 0
-      t.autumn = a.start === 'summer' ? 0.5 : 0   // «летом или осенью» — ранняя осень: берёзы частично желтеют
+      t.autumn = a.start === 'summer' ? 0.7 : 0   // «летом или осенью» — ранняя осень: берёзы частично желтеют
       t.spring = a.start === 'spring' ? 1 : 0
     }
     if (final) {
       // финалы по ТЗ: зима — ранние сумерки с подсветкой террасы; весна — ясный день; лето/осень/без срока — тёплое послеобеденное солнце, дверь открыта
       t.life = 1
-      if (a.start === 'winter') { t.dusk = 0.55; t.light = a.pack === 'warm' ? 0.55 : 1 }
+      if (a.start === 'winter') { t.dusk = 0.9; t.light = 1 }
       else if (a.start === 'spring') { t.dusk = 0; t.light = 0 }
-      else { t.gold = 1; t.light = 0; t.door = a.pack === 'warm' ? 0 : 1 }
+      else { t.gold = a.start === 'nodate' ? 0 : 1; t.light = 0; t.door = a.pack === 'warm' ? 0 : 1 }
     }
     return t
   }
@@ -258,7 +258,7 @@
     if (h3dEl.classList.contains('is-fallback')) return
     h3dEl.classList.add('is-fallback')
     var pic = document.createElement('picture')
-    pic.innerHTML = '<source srcset="assets/img/house-final.webp?v=5" type="image/webp"><img class="h3d__fallback" src="assets/img/house-final.png?v=5" alt="Дом из газобетона под ключ: визуализация" width="1080" height="900" decoding="async">'
+    pic.innerHTML = '<source srcset="assets/img/house-final.webp?v=6" type="image/webp"><img class="h3d__fallback" src="assets/img/house-final.png?v=6" alt="Дом из газобетона под ключ: визуализация" width="1080" height="900" decoding="async">'
     h3dEl.insertBefore(pic, h3dEl.firstChild)
     $('#h3dHint').style.display = 'none'
     placeCap()
@@ -268,7 +268,7 @@
     var save = navigator.connection && navigator.connection.saveData
     if (!hasWebGL() || save || qs.get('nogl')) { fallback(); return }
     var sc = document.createElement('script')
-    sc.src = 'assets/js/scene3d.js?v=5'
+    sc.src = 'assets/js/scene3d.js?v=6'
     sc.async = true
     sc.onload = function () {
       try {
