@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Дом 100 м² из газобетона под ключ — Екатеринбург и до 50 км | BC-RISE</title>
 <meta name="description" content="Дом 100 м² из газобетона под ключ или в тёплом контуре, Екатеринбург и до 50 км. Фундамент выбираем по грунту участка. Ответьте на 5 вопросов, смету пришлём в Telegram или MAX.">
-<meta name="theme-color" content="#F4F3EF">
+<meta name="theme-color" content="#1E2125">
 <link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=10">
-<link rel="preload" href="assets/js/scene3d.js?v=10" as="script" fetchpriority="low">
+<link rel="stylesheet" href="assets/css/style.css?v=12">
+<link rel="preload" href="assets/js/scene3d.js?v=12" as="script">
+<link rel="preload" href="assets/img/h3d-poster-m.webp" as="image" type="image/webp" media="(max-width: 959px)">
+<link rel="preload" href="assets/img/h3d-poster-d.webp" as="image" type="image/webp" media="(min-width: 960px)">
 <link rel="icon" href="assets/img/logo-mark.png">
 </head>
 <body>
@@ -31,11 +33,11 @@
 
 <main id="top">
 <!-- ============ 1. ПЕРВЫЙ ЭКРАН = КВИЗ ============ -->
-<section class="hero" aria-labelledby="h1">
+<section class="hero is-q0" aria-labelledby="h1">
   <div class="wrap hero__grid">
     <div class="hero__head">
       <h1 id="h1">Дом 100&nbsp;м² из&nbsp;газобетона под&nbsp;ключ</h1>
-      <p class="hero__lead"><span class="d-only">Ответьте на&nbsp;5&nbsp;вопросов о&nbsp;площади, грунте и&nbsp;участке. Смету пришлём в&nbsp;Telegram или MAX.</span><span class="m-only">Екатеринбург и&nbsp;до&nbsp;50&nbsp;км. Строит промышленный подрядчик BC-RISE.</span></p>
+      <p class="hero__lead"><span class="d-only">Ответьте на&nbsp;5&nbsp;вопросов о&nbsp;площади, грунте и&nbsp;участке. Смету пришлём в&nbsp;Telegram или MAX.</span><span class="m-only">5&nbsp;вопросов, смета&nbsp;— в&nbsp;Telegram или MAX. Телефон не&nbsp;спрашиваем.</span></p>
       <p class="hero__meta"><span>Екатеринбург и&nbsp;до&nbsp;50&nbsp;км</span><span>Строит промышленный подрядчик BC-RISE</span></p>
     </div>
 
@@ -48,12 +50,12 @@
           <span class="house__state" id="houseState">участок</span>
         </div>
         <div class="h3d" id="h3d" role="img" aria-label="Дом из газобетона собирается по этапам по мере ответов">
-          <div class="h3d__cap" id="h3dCap" aria-hidden="true"><span class="h3d__k" id="h3dK">00 · Участок</span><span class="h3d__b" id="h3dB"></span><span class="h3d__t" id="h3dT">Контур дома 12,4 × 10 м</span><span class="h3d__bar"><i id="h3dBar"></i></span></div>
+          <div class="h3d__cap" id="h3dCap" aria-hidden="true"><span class="h3d__k" id="h3dK">Участок</span><span class="h3d__b" id="h3dB"></span><span class="h3d__t" id="h3dT">Контур дома 12,4 × 10 м</span><span class="h3d__bar"><i id="h3dBar"></i></span></div>
           <span class="h3d__hint" id="h3dHint" aria-hidden="true">Дом можно покрутить</span>
           <span class="h3d__load" id="h3dLoad" aria-hidden="true"></span>
         </div>
         <dl class="stamp" id="stamp">
-          <div class="stamp__head"><span>Дом из газобетона</span><span>Лист 1 · <b id="stampCount">0</b>/5</span></div>
+          <div class="stamp__head"><span>Ваши ответы</span><span><b id="stampCount">0</b> из 5</span></div>
           <div class="stamp__row" data-k="area"><dt>Площадь</dt><dd>—</dd></div>
           <div class="stamp__row" data-k="base"><dt>Фундамент</dt><dd>—</dd></div>
           <div class="stamp__row" data-k="pack"><dt>Готовность</dt><dd>—</dd></div>
@@ -71,7 +73,7 @@
           <button class="quiz__back" id="qBack" type="button" aria-label="Назад" disabled>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
           </button>
-          <span class="quiz__count" id="qCount"><b>01</b>&thinsp;/&thinsp;05</span>
+          <span class="quiz__count" id="qCount">Шаг <b>1</b> из 5</span>
           <ol class="quiz__progress" id="qProgress" aria-hidden="true">
             <li></li><li></li><li></li><li></li><li></li>
           </ol>
@@ -90,7 +92,6 @@
 <section class="sec who" aria-labelledby="whoH">
   <div class="wrap">
     <div class="sec__head">
-      <p class="kicker">Кто строит</p>
       <h2 id="whoH">Ваш дом построят те&nbsp;же бригады, что работают с&nbsp;металлоконструкциями на&nbsp;высоте*</h2>
     </div>
     <div class="who__grid">
@@ -98,10 +99,10 @@
         <p>BC-RISE&nbsp;— промышленный подрядчик: металлоконструкции, высотные работы, огнезащита.</p>
         <p>Частных домов мы&nbsp;ещё не&nbsp;строили. Проверить нас можно так:</p>
         <ol class="rules">
-          <li><span class="rules__n">01</span><div><b>Акт после каждого этапа, фото до&nbsp;закрытия</b><p>Следующий этап начинаем, когда вы&nbsp;подписали акт предыдущего. Арматуру фундамента и&nbsp;армопояса фотографируем, пока её&nbsp;не&nbsp;залили. Если пойдёт трещина, по&nbsp;фото будет видно, что внутри фундамента и&nbsp;стен.*</p></div></li>
-          <li><span class="rules__n">02</span><div><b>ИП зарегистрирован в&nbsp;2010&nbsp;году</b><p>Договор на&nbsp;дом заключает ИП Власов Илья Петрович, он&nbsp;работает под маркой BC-RISE.* ОГРНИП 310745629100032, проверка&nbsp;— на&nbsp;egrul.nalog.ru.</p></div></li>
-          <li><span class="rules__n">03</span><div><b>Ремонт трубы на&nbsp;работающем заводе</b><p>Отремонтировали ствол дымовой трубы Алапаевского молочного завода. Завод в&nbsp;это время работал.*</p></div></li>
-          <li><span class="rules__n">04</span><div><b>Офис в&nbsp;Екатеринбурге</b><p>Шейнкмана, 10, 6&nbsp;этаж. Смету и&nbsp;договор можно обсудить там лично.*</p></div></li>
+          <li><div><b>Акт после каждого этапа, фото до&nbsp;закрытия</b><p>Следующий этап начинаем, когда вы&nbsp;подписали акт предыдущего. Арматуру фундамента и&nbsp;армопояса фотографируем, пока её&nbsp;не&nbsp;залили. Если пойдёт трещина, по&nbsp;фото будет видно, что внутри фундамента и&nbsp;стен.*</p></div></li>
+          <li><div><b>ИП зарегистрирован в&nbsp;2010&nbsp;году</b><p>Договор на&nbsp;дом заключает ИП Власов Илья Петрович, он&nbsp;работает под маркой BC-RISE.* ОГРНИП 310745629100032, проверка&nbsp;— на&nbsp;egrul.nalog.ru.</p></div></li>
+          <li><div><b>Ремонт трубы на&nbsp;работающем заводе</b><p>Отремонтировали ствол дымовой трубы Алапаевского молочного завода. Завод в&nbsp;это время работал.*</p></div></li>
+          <li><div><b>Офис в&nbsp;Екатеринбурге</b><p>Шейнкмана, 10, 6&nbsp;этаж. Смету и&nbsp;договор можно обсудить там лично.*</p></div></li>
         </ol>
         <p class="who__fn"><span class="ph">* [ПОДТВЕРДИТЬ у&nbsp;заказчика: заголовок&nbsp;— те&nbsp;же бригады; 01&nbsp;— внести в&nbsp;договор; 02&nbsp;— связь ИП и&nbsp;BC-RISE; 03&nbsp;и&nbsp;04&nbsp;— данные с&nbsp;bc-rise.ru]</span></p>
       </div>
@@ -121,7 +122,6 @@
 <section class="sec spec" aria-labelledby="specH">
   <div class="wrap spec__grid">
     <div class="sec__head">
-      <p class="kicker">Из чего строим</p>
       <h2 id="specH">Фундамент&nbsp;— по&nbsp;грунту, стены&nbsp;— газоблок, кровля&nbsp;— металл</h2>
       <p class="sec__lead">Есть отчёт о&nbsp;геологии участка? Пришлите его в&nbsp;чат вместе с&nbsp;ответами, по&nbsp;нему и&nbsp;выберем фундамент.</p>
     </div>
@@ -154,7 +154,6 @@
 <section class="sec faq" aria-labelledby="faqH">
   <div class="wrap faq__grid">
     <div class="sec__head">
-      <p class="kicker">Вопросы</p>
       <h2 id="faqH">Цена, ипотека, участок</h2>
     </div>
     <div class="faq__list">
@@ -211,6 +210,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/js/app.js?v=10" defer></script>
+<script src="assets/js/app.js?v=12" defer></script>
 </body>
 </html>

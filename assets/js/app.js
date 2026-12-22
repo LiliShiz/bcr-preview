@@ -167,25 +167,25 @@
       var st = { winter: 'Старт этой зимой', spring: 'Старт весной 2027', summer: 'Старт летом или осенью 2027', nodate: 'Срок выберете позже' }[a.start] || ''
       return ['Ваш дом · визуализация', st]
     }
-    if (a.start) return ['05 · Старт', { winter: 'Этой зимой', spring: 'Весной 2027', summer: 'Летом или осенью 2027', nodate: 'Срок выберете позже' }[a.start]]
+    if (a.start) return ['Старт', { winter: 'Этой зимой', spring: 'Весной 2027', summer: 'Летом или осенью 2027', nodate: 'Срок выберете позже' }[a.start]]
     if (a.site) return {
-      near: ['04 · Участок', 'До 50 км от Екатеринбурга'],
-      far: ['04 · Участок', 'Дальше 50 км: скажем, возьмёмся ли'],
-      none: ['04 · Участок', 'Дом посчитаем и без участка'],
+      near: ['Участок', 'До 50 км от Екатеринбурга'],
+      far: ['Участок', 'Дальше 50 км: скажем, возьмёмся ли'],
+      none: ['Участок', 'Дом посчитаем и без участка'],
     }[a.site]
     if (a.pack) return {
-      turnkey: ['03 · Под ключ', 'Газоблок, кровля из металла, фасад под штукатурку'],
-      warm: ['03 · Тёплый контур', 'Газоблок, кровля из металла, окна и дверь'],
-      undecided: ['03 · Сравним оба', 'На схеме — под ключ'],
+      turnkey: ['Под ключ', 'Газоблок, кровля из металла, фасад под штукатурку'],
+      warm: ['Тёплый контур', 'Газоблок, кровля из металла, окна и дверь'],
+      undecided: ['Сравним оба', 'На схеме — под ключ'],
     }[a.pack]
     if (a.base) return {
-      ushp: ['02 · Фундамент', 'УШП: песок, утеплитель, плита'],
-      piles: ['02 · Фундамент', 'Сваи и ростверк'],
-      unknown: ['02 · Фундамент', 'Плита или сваи: выберем по грунту'],
-      geo: ['02 · Фундамент', 'Плита или сваи: выберем по геологии'],
+      ushp: ['Фундамент', 'УШП: песок, утеплитель, плита'],
+      piles: ['Фундамент', 'Сваи и ростверк'],
+      unknown: ['Фундамент', 'Плита или сваи: выберем по грунту'],
+      geo: ['Фундамент', 'Плита или сваи: выберем по геологии'],
     }[a.base]
-    if (a.area) return ['01 · Разметка', s === 1 ? 'Дом 12,4 × 10 м, комнаты 102 м²' : 'Дом ' + dims + ' · схема']
-    return ['00 · Участок', 'Контур дома 12,4 × 10 м']
+    if (a.area) return ['Разметка', s === 1 ? 'Дом 12,4 × 10 м, комнаты 102 м²' : 'Дом ' + dims + ' · схема']
+    return ['Участок', 'Контур дома 12,4 × 10 м']
   }
   function tagTexts(a) {
     var s = SCALE[a.area] || 1
@@ -213,6 +213,7 @@
   // события сцены: прогресс текущего этапа и «этап достроен»
   function onSceneEvent(ev) {
     var cap = $('#h3dCap')
+    if (ev.type === 'ready') { sceneReady(); return }   // первый кадр сцены отрисован
     if (ev.type === 'progress') {
       if (!ev.key) return
       var back = ev.key.charAt(0) === '-', k = back ? ev.key.slice(1) : ev.key
@@ -228,6 +229,8 @@
     }
     if (ev.type === 'done') {
       builtLevel = GROUP_LEVEL[ev.group] || 0
+      // финал без сумерек сцена закрывает событием группы «start»: на финале это уже «Ваш дом» (аудит F14)
+      if (step >= N && builtLevel === 5) builtLevel = 6
       renderCaption()
       cap.classList.remove('is-building')
     }
@@ -263,27 +266,36 @@
   function fallback() {
     if (h3dEl.classList.contains('is-fallback')) return
     h3dEl.classList.add('is-fallback')
+    if (window.__bcr.onSceneReady) setTimeout(window.__bcr.onSceneReady, 0)
     var pic = document.createElement('picture')
-    pic.innerHTML = '<source srcset="assets/img/house-final.webp?v=10" type="image/webp"><img class="h3d__fallback" src="assets/img/house-final.png?v=10" alt="Дом из газобетона под ключ: визуализация" width="1080" height="900" decoding="async">'
+    pic.innerHTML = '<source srcset="assets/img/house-final.webp?v=12" type="image/webp"><img class="h3d__fallback" src="assets/img/house-final.png?v=12" alt="Дом из газобетона под ключ: визуализация" width="1080" height="900" decoding="async">'
     h3dEl.insertBefore(pic, h3dEl.firstChild)
     $('#h3dHint').style.display = 'none'
     placeCap()
     $('#h3dCap').style.display = 'none'   // картинка — готовый дом, подписи этапов к ней не относятся
   }
+  // канвас проявляется поверх постера, когда сцена реально нарисовала первый кадр
+  var readyDone = false
+  function sceneReady() {
+    if (readyDone) return
+    readyDone = true
+    h3dEl.classList.add('is-ready')
+    setTimeout(function () { h3dEl.classList.add('is-touched') }, 4000)   // подсказка «покрутить» гаснет через 4 с
+    if (window.__bcr.onSceneReady) window.__bcr.onSceneReady()
+  }
   function startScene() {
     var save = navigator.connection && navigator.connection.saveData
     if (!hasWebGL() || save || qs.get('nogl')) { fallback(); return }
     var sc = document.createElement('script')
-    sc.src = 'assets/js/scene3d.js?v=10'
+    sc.src = 'assets/js/scene3d.js?v=12'
     sc.async = true
     sc.onload = function () {
       try {
         scene = window.BCR3D.createScene(h3dEl, { reduce: reduce, onEvent: onSceneEvent })
         window.__bcr.scene = scene
         updateHouse(true)
-        requestAnimationFrame(function () { h3dEl.classList.add('is-ready') })
         h3dEl.addEventListener('pointerdown', function () { h3dEl.classList.add('is-touched') }, { once: true })
-        setTimeout(function () { h3dEl.classList.add('is-touched') }, 4000)   // подсказка «покрутить» гаснет через 4 с
+        setTimeout(sceneReady, 8000)   // страховка: сцена старого образца без события ready
       } catch (e) { if (window.console) console.warn('3D off:', e); fallback() }
     }
     sc.onerror = fallback
@@ -392,7 +404,7 @@
       '</div>'
     h += '<a class="final__call" href="' + CFG.TEL + '" data-goal="call_final">Или позвоните: <b>' + CFG.PHONE + '</b></a>'
     h += '<p class="qs__hint final__hint">По этим ответам посчитаем смету и пришлём в тот же чат. Текст сообщения:</p>'
-    h += '<div class="bubble" aria-label="Текст сообщения"><span class="bubble__who">Вы → BC-RISE</span><pre>' + esc(m) + '</pre></div>'
+    h += '<div class="bubble" aria-label="Текст сообщения"><span class="bubble__who">Вы → BC-RISE</span><pre>' + esc(m.replace(/\nКод: .*$/, '')) + '</pre></div>'
     h += '<ol class="next"><li><span>1</span>Вы отправляете сводку</li><li><span>2</span>Если чего-то не хватит, спросим в том же чате</li><li><span>3</span>Присылаем смету <em class="ph">[ПОДТВЕРДИТЬ: через сколько дней]</em></li></ol>'
     h += '<button type="button" class="restart" id="qRestart">Изменить ответы</button>'
     h += '</div>'
@@ -401,9 +413,11 @@
 
   /* ---------- Переходы ---------- */
   var busy = false
+  var heroEl = $('.hero')
   function chrome() {
     var cur = Math.min(step, N - 1)
-    $('#qCount').innerHTML = step >= N ? '<b>Готово</b>' : '<b>0' + (cur + 1) + '</b>&thinsp;/&thinsp;0' + N
+    $('#qCount').innerHTML = step >= N ? '<b>Готово</b>' : 'Шаг <b>' + (cur + 1) + '</b> из ' + N
+    heroEl.classList.toggle('is-q0', step === 0)   // телефон: до первого ответа сцена ниже, плитки площади на первом экране
     $$('#qProgress li').forEach(function (li, i) {
       li.classList.toggle('is-done', i < step)
       li.classList.toggle('is-cur', i === step)
@@ -442,6 +456,7 @@
   var advancing = false   // переход на следующий шаг уже запланирован: повторный тап не должен перескочить вопрос
   function go(n, dir) {
     advancing = false
+    card.classList.remove('is-wait')
     step = n
     chrome()
     mount(step >= N ? finalHTML() : stepHTML(step), dir || 1)
@@ -450,13 +465,31 @@
     // на телефоне 3D-дом прилипает под шапкой: держим верх карточки квиза сразу под ним
     var r = card.getBoundingClientRect()
     var mob = window.innerWidth < 960
-    var hb = mob ? 60 + document.querySelector('.house').offsetHeight + 8 : 90
+    var hb = mob ? $('.top').offsetHeight + document.querySelector('.house').offsetHeight + 8 : 90
     if (r.top < hb - 4 || r.top > window.innerHeight * 0.6) {
       var top = window.scrollY + r.top - hb
       window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' })
     }
     var t = $('#qTitle', vp.lastElementChild)
     if (t && n > 0) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }) }
+  }
+
+  // квиз не уезжает дальше второго вопроса, пока 3D-сцена не нарисовала первый кадр: картинка должна совпадать с ответами
+  var waitId = 0
+  function sceneOk() { return h3dEl.classList.contains('is-ready') || h3dEl.classList.contains('is-fallback') }
+  function advanceTo(n) {
+    if (n < 2 || sceneOk()) { go(n, 1); return }
+    card.classList.add('is-wait')
+    var id = ++waitId
+    var done = function () {
+      if (id !== waitId) return
+      window.__bcr.onSceneReady = null
+      if (!card.classList.contains('is-wait')) return
+      card.classList.remove('is-wait')
+      if (advancing) go(n, 1)
+    }
+    window.__bcr.onSceneReady = done
+    setTimeout(done, 6000)   // страховка: дальше без сцены, но не дольше 6 с
   }
 
   function choose(v, btn) {
@@ -482,7 +515,7 @@
       d.classList.remove('is-open')
     }
     advancing = true
-    setTimeout(function () { if (advancing) go(step + 1, 1) }, reduce ? 120 : 380)   // «Назад» в этом окне отменяет переход
+    setTimeout(function () { if (advancing) advanceTo(step + 1) }, reduce ? 120 : 380)   // «Назад» в этом окне отменяет переход
   }
 
   vp.addEventListener('click', function (e) {
