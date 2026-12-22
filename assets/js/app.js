@@ -264,7 +264,7 @@
     if (h3dEl.classList.contains('is-fallback')) return
     h3dEl.classList.add('is-fallback')
     var pic = document.createElement('picture')
-    pic.innerHTML = '<source srcset="assets/img/house-final.webp?v=9" type="image/webp"><img class="h3d__fallback" src="assets/img/house-final.png?v=9" alt="Дом из газобетона под ключ: визуализация" width="1080" height="900" decoding="async">'
+    pic.innerHTML = '<source srcset="assets/img/house-final.webp?v=10" type="image/webp"><img class="h3d__fallback" src="assets/img/house-final.png?v=10" alt="Дом из газобетона под ключ: визуализация" width="1080" height="900" decoding="async">'
     h3dEl.insertBefore(pic, h3dEl.firstChild)
     $('#h3dHint').style.display = 'none'
     placeCap()
@@ -274,7 +274,7 @@
     var save = navigator.connection && navigator.connection.saveData
     if (!hasWebGL() || save || qs.get('nogl')) { fallback(); return }
     var sc = document.createElement('script')
-    sc.src = 'assets/js/scene3d.js?v=9'
+    sc.src = 'assets/js/scene3d.js?v=10'
     sc.async = true
     sc.onload = function () {
       try {
