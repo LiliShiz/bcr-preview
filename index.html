@@ -7,8 +7,8 @@
 <meta name="description" content="Дом 100 м² из газобетона под ключ или в тёплом контуре, Екатеринбург и до 50 км. Фундамент выбираем по грунту участка. Ответьте на 5 вопросов, смету пришлём в Telegram или MAX.">
 <meta name="theme-color" content="#1E2125">
 <link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=12">
-<link rel="preload" href="assets/js/scene3d.js?v=12" as="script">
+<link rel="stylesheet" href="assets/css/style.css?v=13">
+<link rel="preload" href="assets/js/scene3d.js?v=13" as="script">
 <link rel="preload" href="assets/img/h3d-poster-m.webp" as="image" type="image/webp" media="(max-width: 959px)">
 <link rel="preload" href="assets/img/h3d-poster-d.webp" as="image" type="image/webp" media="(min-width: 960px)">
 <link rel="icon" href="assets/img/logo-mark.png">
@@ -209,7 +209,37 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/js/app.js?v=12" defer></script>
+<script>
+/* загрузка 3D (v13): WebGL-контекст создаём сразу после первой отрисовки страницы (FCP), пока качаются и разбираются скрипты;
+   сцена (scene3d.js) потом берёт готовый контекст. Холст сразу нужного размера: без перевыделения буфера в сцене.
+   Без WebGL2, при Save-Data или ?nogl — ничего не делаем (сцена решит сама). */
+function bcrEarlyGL() {
+  try {
+    if (window.__bcrGL || window.__bcrSceneStarted) return
+    if ((navigator.connection && navigator.connection.saveData) || /[?&]nogl/.test(location.search) || !window.WebGL2RenderingContext) return
+    var c = document.createElement('canvas'), h = document.getElementById('h3d')
+    if (h && h.clientWidth) {
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5)   // как DPR_CAP сцены (кроме встроенной графики на десктопе)
+      c.width = Math.floor(h.clientWidth * dpr); c.height = Math.floor(h.clientHeight * dpr)
+    }
+    var g = c.getContext('webgl2', { alpha: false, depth: true, stencil: false, antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: false })
+    if (!g) return
+    ['EXT_color_buffer_float', 'WEBGL_clip_cull_distance', 'OES_texture_float_linear', 'EXT_color_buffer_half_float', 'WEBGL_multisampled_render_to_texture',
+      'WEBGL_render_shared_exponent', 'KHR_parallel_shader_compile', 'EXT_texture_filter_anisotropic', 'WEBGL_multi_draw', 'EXT_clip_control', 'WEBGL_debug_renderer_info'].forEach(function (e) { g.getExtension(e) })
+    window.__bcrGL = { canvas: c, context: g }
+  } catch (e) { /* сцена создаст контекст сама */ }
+}
+(function () {
+  // строго после первой отрисовки: иначе создание контекста (0,5–1 с на слабом телефоне) отодвигает первый экран
+  var done = false
+  function go() { if (done) return; done = true; setTimeout(bcrEarlyGL, 0) }
+  var PO = window.PerformanceObserver
+  if (PO && PO.supportedEntryTypes && PO.supportedEntryTypes.indexOf('paint') >= 0) {
+    new PO(function (l) { l.getEntries().forEach(function (e) { if (e.name === 'first-contentful-paint') go() }) }).observe({ type: 'paint', buffered: true })
+  } else requestAnimationFrame(function () { setTimeout(go, 0) })
+})()
+</script>
+<script src="assets/vendor/gsap.min.js" defer fetchpriority="high"></script>
+<script src="assets/js/app.js?v=13" defer fetchpriority="high"></script>
 </body>
 </html>

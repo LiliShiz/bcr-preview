@@ -268,7 +268,7 @@
     h3dEl.classList.add('is-fallback')
     if (window.__bcr.onSceneReady) setTimeout(window.__bcr.onSceneReady, 0)
     var pic = document.createElement('picture')
-    pic.innerHTML = '<source srcset="assets/img/house-final.webp?v=12" type="image/webp"><img class="h3d__fallback" src="assets/img/house-final.png?v=12" alt="Дом из газобетона под ключ: визуализация" width="1080" height="900" decoding="async">'
+    pic.innerHTML = '<source srcset="assets/img/house-final.webp?v=13" type="image/webp"><img class="h3d__fallback" src="assets/img/house-final.png?v=13" alt="Дом из газобетона под ключ: визуализация" width="1080" height="900" decoding="async">'
     h3dEl.insertBefore(pic, h3dEl.firstChild)
     $('#h3dHint').style.display = 'none'
     placeCap()
@@ -287,11 +287,12 @@
     var save = navigator.connection && navigator.connection.saveData
     if (!hasWebGL() || save || qs.get('nogl')) { fallback(); return }
     var sc = document.createElement('script')
-    sc.src = 'assets/js/scene3d.js?v=12'
+    sc.src = 'assets/js/scene3d.js?v=13'
     sc.async = true
     sc.onload = function () {
       try {
-        scene = window.BCR3D.createScene(h3dEl, { reduce: reduce, onEvent: onSceneEvent })
+        window.__bcrSceneStarted = true   // ранний контекст, если ещё не создан, уже не нужен
+        scene = window.BCR3D.createScene(h3dEl, { reduce: reduce, onEvent: onSceneEvent, gl: window.__bcrGL })
         window.__bcr.scene = scene
         updateHouse(true)
         h3dEl.addEventListener('pointerdown', function () { h3dEl.classList.add('is-touched') }, { once: true })
@@ -302,7 +303,8 @@
     document.head.appendChild(sc)
   }
   // app.js подключён с defer, значит DOM уже готов: сцену грузим сразу, асинхронно, не блокируя первый экран
-  setTimeout(startScene, 0)
+  // сначала браузер рисует квиз (первый экран), потом тяжёлая сцена
+  requestAnimationFrame(function () { setTimeout(startScene, 0) })
 
   /* ---------- Штамп-сводка ---------- */
   var stampEl = $('#stamp')
