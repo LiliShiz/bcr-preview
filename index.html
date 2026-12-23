@@ -7,10 +7,11 @@
 <meta name="description" content="Дом 100 м² из газобетона под ключ или в тёплом контуре, Екатеринбург и до 50 км. Фундамент выбираем по грунту участка. Ответьте на 5 вопросов, смету пришлём в Telegram или MAX.">
 <meta name="theme-color" content="#1E2125">
 <link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=13">
-<link rel="preload" href="assets/js/scene3d.js?v=13" as="script">
-<link rel="preload" href="assets/img/h3d-poster-m.webp" as="image" type="image/webp" media="(max-width: 959px)">
-<link rel="preload" href="assets/img/h3d-poster-d.webp" as="image" type="image/webp" media="(min-width: 960px)">
+<link rel="stylesheet" href="assets/css/style.css?v=14">
+<link rel="preload" href="assets/js/scene3d.js?v=14" as="script">
+<link rel="preload" href="assets/img/h3d-poster-m.webp?v=14" as="image" type="image/webp" media="(max-width: 768px)">
+<link rel="preload" href="assets/img/h3d-poster-w.webp?v=14" as="image" type="image/webp" media="(min-width: 769px) and (max-width: 959px)">
+<link rel="preload" href="assets/img/h3d-poster-d.webp?v=14" as="image" type="image/webp" media="(min-width: 960px)">
 <link rel="icon" href="assets/img/logo-mark.png">
 </head>
 <body>
@@ -54,6 +55,11 @@
           <span class="h3d__hint" id="h3dHint" aria-hidden="true">Дом можно покрутить</span>
           <span class="h3d__load" id="h3dLoad" aria-hidden="true"></span>
         </div>
+        <script>/* v14: постер под канвасом = первый кадр сцены для этой пропорции канваса (кадр «семья» ≤ 768 px, «разметка» шире) */
+(function () { var h = document.getElementById('h3d'); function f() { var w = h.clientWidth, y = h.clientHeight, W = window.innerWidth; if (!w || !y) return
+  var a = w / y, c = W >= 960 ? 'd' : W > 768 ? 'w' : a > 1.579 ? 'mw' : a < 1.13 ? 'mn' : a < 1.38 ? 'm' : 'mt'
+  if (h.getAttribute('data-poster') !== c) h.setAttribute('data-poster', c) }
+  f(); window.addEventListener('resize', f) })()</script>
         <dl class="stamp" id="stamp">
           <div class="stamp__head"><span>Ваши ответы</span><span><b id="stampCount">0</b> из 5</span></div>
           <div class="stamp__row" data-k="area"><dt>Площадь</dt><dd>—</dd></div>
@@ -240,6 +246,6 @@ function bcrEarlyGL() {
 })()
 </script>
 <script src="assets/vendor/gsap.min.js" defer fetchpriority="high"></script>
-<script src="assets/js/app.js?v=13" defer fetchpriority="high"></script>
+<script src="assets/js/app.js?v=14" defer fetchpriority="high"></script>
 </body>
 </html>

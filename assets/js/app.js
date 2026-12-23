@@ -143,7 +143,11 @@
       t.truckOut = 1   // после кровли кран складывается и машина уезжает
       if (a.pack !== 'warm') { t.plaster = 1; t.porch = 1; t.deck = 1 }
     }
-    if (a.site) { t.lawn = 1; t.trees = 1; if (a.site !== 'none') { t.path = 1; t.fence = 1 } }
+    if (a.site) {
+      t.lawn = 1; t.trees = 1
+      // v14: дорожка к крыльцу с фонариками — часть отделки: в «тёплом контуре» (без крыльца) её нет
+      if (a.site !== 'none') { t.fence = 1; if (a.pack !== 'warm') t.path = 1 }
+    }
     if (a.start) {
       t.season = 1
       t.snow = a.start === 'winter' ? 1 : 0
@@ -268,7 +272,7 @@
     h3dEl.classList.add('is-fallback')
     if (window.__bcr.onSceneReady) setTimeout(window.__bcr.onSceneReady, 0)
     var pic = document.createElement('picture')
-    pic.innerHTML = '<source srcset="assets/img/house-final.webp?v=13" type="image/webp"><img class="h3d__fallback" src="assets/img/house-final.png?v=13" alt="Дом из газобетона под ключ: визуализация" width="1080" height="900" decoding="async">'
+    pic.innerHTML = '<source srcset="assets/img/house-final.webp?v=14" type="image/webp"><img class="h3d__fallback" src="assets/img/house-final.png?v=14" alt="Дом из газобетона под ключ: визуализация" width="1080" height="900" decoding="async">'
     h3dEl.insertBefore(pic, h3dEl.firstChild)
     $('#h3dHint').style.display = 'none'
     placeCap()
@@ -287,7 +291,7 @@
     var save = navigator.connection && navigator.connection.saveData
     if (!hasWebGL() || save || qs.get('nogl')) { fallback(); return }
     var sc = document.createElement('script')
-    sc.src = 'assets/js/scene3d.js?v=13'
+    sc.src = 'assets/js/scene3d.js?v=14'
     sc.async = true
     sc.onload = function () {
       try {
