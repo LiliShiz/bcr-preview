@@ -11,6 +11,7 @@
     MAX_LINK: '',      // [MAX_LINK] полная ссылка
     PHONE: '+7 (343) 382-16-92',
     TEL: 'tel:+73433821692',
+    METRIKA_ID: 0,     // номер счётчика: пока 0, Метрика и плашка про cookies не включаются
   }
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -22,69 +23,78 @@
   var store = {}
   try { store = JSON.parse(sessionStorage.getItem('bcr_utm') || '{}') } catch (e) { store = {} }
   var qs = new URLSearchParams(location.search)
-  if (qs.has('utm_campaign')) { store = { utm_campaign: qs.get('utm_campaign') } }
+  // новый переход с рекламы целиком заменяет старые метки: чужая кампания не должна прилипнуть к новому yclid
+  var MARKS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'yclid']
+  if (MARKS.some(function (k) { return qs.has(k) })) {
+    store = {}
+    MARKS.forEach(function (k) { if (qs.get(k)) store[k] = qs.get(k).slice(0, 80) })
+  }
   try { sessionStorage.setItem('bcr_utm', JSON.stringify(store)) } catch (e) { /* приватный режим */ }
-  function refCode() { return 'V3D' + (store.utm_campaign ? ' · ' + String(store.utm_campaign).slice(0, 40) : '') }
+  // код заявки виден человеку в тексте сообщения; без рекламных меток его нет
+  function refCode() { return [store.utm_campaign, store.utm_content, store.yclid].filter(Boolean).map(function (x) { return String(x).slice(0, 40) }).join('-') }
+  function refLine() { var c = refCode(); return c ? 'Код заявки: ' + c : '' }
 
   var goals = (window.__bcr = { goals: [], lastMessage: null })
   function goal(name) {
     goals.goals.push(name)
-    if (window.ym && window.BCR_COUNTER) window.ym(window.BCR_COUNTER, 'reachGoal', name)
+    if (window.ym && CFG.METRIKA_ID) window.ym(CFG.METRIKA_ID, 'reachGoal', name)
   }
+  var goalSent = {}
+  function goalOnce(name) { if (!goalSent[name]) { goalSent[name] = 1; goal(name) } }
 
   /* ---------- Шаги ---------- */
   var STEPS = [
     {
       key: 'area', kind: 'area',
-      title: 'Сколько квадратных метров нужно семье?',
-      hint: 'Точную площадь подберём в смете. Схема покажет дом такого размера.',
+      title: 'Какая площадь нужна?',
+      hint: 'Можно примерно. Схема покажет дом такого размера.',
       options: [
-        { v: 'a80', big: '80', sub: 'до 80 м²', short: 'до 80 м²' },
-        { v: 'a100', big: '100', sub: '80–100 м²', short: '80–100 м²', tag: 'чаще ищут' },
-        { v: 'a120', big: '120', sub: '100–120 м²', short: '100–120 м²' },
-        { v: 'a150', big: '150', sub: '120–150 м²', short: '120–150 м²' },
+        { v: 'a80', big: '80', sub: 'до 90 м²', short: 'около 80 м²' },
+        { v: 'a100', big: '100', sub: '90–110 м²', short: 'около 100 м²', tag: 'чаще ищут' },
+        { v: 'a120', big: '120', sub: '110–135 м²', short: 'около 120 м²' },
+        { v: 'a150', big: '150', sub: '135–150 м²', short: 'около 150 м²' },
       ],
-      extra: { v: 'other', label: 'Свой проект или больше 150 м²: тоже посчитаем', short: 'свой проект / 150+' },
+      extra: { v: 'other', label: 'Свой проект или больше 150 м²', short: 'свой проект или больше 150 м²' },
     },
     {
       key: 'base', kind: 'list',
       title: 'Что известно про грунт?',
-      hint: 'От грунта зависит фундамент: утеплённая плита (УШП) или сваи. Не знаете — так и отметьте.',
+      hint: 'От грунта зависит фундамент: утеплённая плита (УШП) или сваи. ',
       options: [
-        { v: 'unknown', label: 'Пока не знаю', sub: 'Подберём фундамент, когда узнаем грунт', short: 'подобрать по грунту', rec: true },
+        { v: 'unknown', label: 'Пока не знаю', sub: 'Подберём фундамент, когда узнаем грунт', short: 'подобрать по грунту' },
         { v: 'geo', label: 'Есть геология участка', sub: 'Пришлите отчёт в чат вместе с ответами', short: 'по геологии' },
         { v: 'ushp', label: 'Хочу плиту УШП', sub: 'Сделаем, если грунт позволяет', short: 'УШП' },
-        { v: 'piles', label: 'Хочу на сваях', sub: 'Буронабивные с ростверком или забивные', short: 'сваи' },
+        { v: 'piles', label: 'Хочу сваи', sub: 'Буронабивные с ростверком или забивные', short: 'сваи' },
       ],
     },
     {
       key: 'pack', kind: 'list',
-      title: 'С чего начать расчёт?',
-      hint: 'Состав сметы потом поменяем под вас.',
+      title: 'До какой готовности считать?',
+      hint: 'Можно сравнить оба варианта.',
       options: [
         { v: 'turnkey', label: 'Под ключ', sub: 'От фундамента до отделки: вешаете шторы и заезжаете', short: 'под ключ' },
-        { v: 'warm', label: 'Тёплый контур', sub: 'Коробка без отделки. Что в неё войдёт, распишем в смете', short: 'тёплый контур' },
-        { v: 'undecided', label: 'Сравнить оба', sub: 'Не решили? Посчитаем оба варианта', short: 'сравнить оба' },
+        { v: 'warm', label: 'Тёплый контур', sub: 'Стены, кровля, окна и входная дверь. Без отделки', short: 'тёплый контур' },
+        { v: 'undecided', label: 'Посчитать оба варианта', sub: 'Под ключ и тёплый контур', short: 'под ключ и тёплый контур' },
       ],
     },
     {
       key: 'site', kind: 'list',
       title: 'Где будет стройка?',
-      hint: 'Строим в Екатеринбурге и до 50 км. Участка нет или он дальше? Дом всё равно посчитаем.',
+      hint: 'Строим в Екатеринбурге и до 50 км от него.',
       options: [
         { v: 'near', label: 'Участок в Екатеринбурге или до 50 км', short: 'до 50 км', ico: 'in' },
-        { v: 'far', label: 'Участок дальше 50 км', sub: 'Напишите район: посчитаем дом и подскажем по стройке', short: 'дальше 50 км', ico: 'out' },
-        { v: 'none', label: 'Участка пока нет или выбираю', sub: 'Посчитаем дом, фундамент добавим, когда будет участок', short: 'подбираю', ico: 'q' },
+        { v: 'far', label: 'Участок дальше 50 км', sub: 'Дом посчитаем, а про стройку в вашем районе ответим в чате', short: 'дальше 50 км', ico: 'out' },
+        { v: 'none', label: 'Участка пока нет', sub: 'Посчитаем дом, фундамент добавим, когда будет участок', short: 'пока нет', ico: 'q' },
       ],
     },
     {
       key: 'start', kind: 'list', cols: 2,
       title: 'Когда хотите начать?',
-      hint: 'Даты пока нет? Так и отметьте — смету всё равно пришлём.',
+      hint: 'Срок можно выбрать и позже.',
       options: [
         { v: 'winter', label: 'Этой зимой', short: 'этой зимой' },
         { v: 'spring', label: 'Весной 2027', short: 'весна 2027' },
-        { v: 'summer', label: 'Летом или осенью 2027', short: 'лето–осень 2027' },
+        { v: 'summer', label: 'Летом или осенью 2027', short: 'лето или осень 2027' },
         { v: 'nodate', label: 'Пока присматриваюсь', short: 'без срока' },
       ],
     },
@@ -123,7 +133,7 @@
   // дом уже стоит, меняются только сезон и свет: «Строим» здесь не пишем
   var AFTER_BUILD = { season: 1, dusk: 1, light: 1, gold: 1, door: 1, wopen: 1 }
   var rushing = false   // финал: сцена быстро достраивает дом, подпись не мелькает по этапам
-  function fmt1(n) { return n.toFixed(1).replace('.', ',') }
+  function fmt1(n) { return n.toFixed(1).replace('.0', '').replace('.', ',') }
   function answersUpTo(n) {
     var o = {}
     STEPS.forEach(function (s, i) { if (i < n && A[s.key]) o[s.key] = A[s.key] })
@@ -178,12 +188,12 @@
     if (a.start) return ['Старт', { winter: 'Этой зимой', spring: 'Весной 2027', summer: 'Летом или осенью 2027', nodate: 'Срок выберете позже' }[a.start]]
     if (a.site) return {
       near: ['Участок', 'До 50 км от Екатеринбурга'],
-      far: ['Участок', 'Дальше 50 км: подскажем в чате'],
+      far: ['Участок', 'Дальше 50 км: ответим в чате'],
       none: ['Участок', 'Дом посчитаем и без участка'],
     }[a.site]
     if (a.pack) return {
-      turnkey: ['Под ключ', 'Газоблок, кровля из металла, фасад под штукатурку'],
-      warm: ['Тёплый контур', 'Газоблок, кровля из металла, окна и дверь'],
+      turnkey: ['Под ключ', 'Газобетон, металлическая кровля, фасад со штукатуркой'],
+      warm: ['Тёплый контур', 'Газобетон, металлическая кровля, окна и дверь'],
       undecided: ['Сравним оба', 'На схеме — под ключ'],
     }[a.pack]
     if (a.base) return {
@@ -192,8 +202,8 @@
       unknown: ['Фундамент', 'Плита или сваи: выберем по грунту'],
       geo: ['Фундамент', 'Плита или сваи: выберем по геологии'],
     }[a.base]
-    if (a.area) return ['Разметка', s === 1 ? 'Дом 12,4 × 10 м, комнаты 102 м²' : 'Дом ' + dims + ' · схема']
-    return ['Участок', 'Контур дома 12,4 × 10 м']
+    if (a.area) return ['Разметка', s === 1 ? 'Дом 12,4 × 10 м, 102 м²' : 'Дом ' + dims + ' · схема']
+    return ['Участок', 'Размер дома 12,4 × 10 м']
   }
   function tagTexts(a) {
     var s = SCALE[a.area] || 1
@@ -338,7 +348,7 @@
     })
     $('#stampCount').textContent = n
     var st = $('#houseState')
-    st.textContent = step >= N ? 'сводка готова' : n ? 'строим' : 'участок'
+    st.textContent = step >= N ? 'готово' : n ? 'строим' : 'ждём ответов'
     st.classList.toggle('is-done', step >= N)
     var chips = [short('area'), short('base'), short('pack'), short('site'), short('start')].filter(Boolean)
     $('#houseChips').textContent = chips.length ? chips.join(' · ') : ''
@@ -354,13 +364,20 @@
   }
   var CHECK = '<span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg></span>'
 
+  // неразрывные пробелы: короткое слово не остаётся в конце строки, число не отрывается от единицы, тире не начинает строку
+  var NB = '\u00a0'
+  function typo(s) {
+    return String(s).replace(/(^|[\s(«\u00a0])(в|и|к|с|о|у|а|до|на|от|по|за|из|не|для|или|под|про)\s(?=\S)/gi, '$1$2' + NB)
+      .replace(/(^|[\s(«\u00a0])(в|и|к|с|о|у|а|до|на|от|по|за|из|не|для|или|под|про)\s(?=\S)/gi, '$1$2' + NB)
+      .replace(/(\d)\s(?=(м²|км|млн|вопрос))/g, '$1' + NB).replace(/\s—/g, NB + '—')
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
 
   function stepHTML(i) {
     var s = STEPS[i]
     var h = '<div class="qs" data-step="' + (i + 1) + '">'
-    h += '<h2 class="qs__title" id="qTitle">' + esc(s.title) + '</h2>'
-    h += '<p class="qs__hint">' + esc(s.hint) + '</p>'
+    h += '<h2 class="qs__title" id="qTitle">' + esc(typo(s.title)) + '</h2>'
+    h += '<p class="qs__hint">' + esc(typo(s.hint)) + '</p>'
     if (s.kind === 'area') {
       h += '<div class="opts opts--area" role="radiogroup" aria-labelledby="qTitle">'
       s.options.forEach(function (o) {
@@ -371,7 +388,7 @@
       })
       h += '</div>'
       var on2 = A[s.key] === s.extra.v
-      h += '<button type="button" class="opt-link' + (on2 ? ' is-on' : '') + '" data-v="' + s.extra.v + '" aria-pressed="' + on2 + '">' + s.extra.label +
+      h += '<button type="button" class="opt-link' + (on2 ? ' is-on' : '') + '" data-v="' + s.extra.v + '" aria-pressed="' + on2 + '">' + typo(s.extra.label) +
         '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></button>'
     } else {
       h += '<div class="opts' + (s.cols === 2 ? ' opts--2' : '') + '" role="radiogroup" aria-labelledby="qTitle">'
@@ -379,17 +396,16 @@
         var on = A[s.key] === o.v
         h += '<button type="button" role="radio" aria-checked="' + on + '" class="opt' + (on ? ' is-on' : '') + (o.ico ? ' opt--ico' : '') + '" data-v="' + o.v + '">' +
           (o.ico ? '<span class="opt__ico">' + ICO[o.ico] + '</span>' : '') +
-          '<span class="opt__body"><b>' + esc(o.label) + (o.rec ? ' <em class="opt__rec">советуем</em>' : '') + '</b>' + (o.sub ? '<span class="opt__sub">' + esc(o.sub) + '</span>' : '') + '</span>' +
+          '<span class="opt__body"><b>' + esc(typo(o.label)) + '</b>' + (o.sub ? '<span class="opt__sub">' + esc(typo(o.sub)) + '</span>' : '') + '</span>' +
           CHECK + '</button>'
-      })
-      h += '</div>'
-      if (s.key === 'site') {
+        if (o.v !== 'far') return   // поле района раскрывается сразу под своим вариантом
         h += '<div class="district' + (A.site === 'far' ? ' is-open' : '') + '" id="district">' +
           '<label for="districtIn">Населённый пункт или район <span>необязательно</span></label>' +
           '<input id="districtIn" type="text" maxlength="40" autocomplete="off" placeholder="Например, Режевской район" value="' + esc(district) + '">' +
-          '<p>Только район, без точного адреса.</p>' +
+          '<p>Без улицы и\u00a0номера дома.</p>' +
           '<button type="button" class="btn btn--dark" id="districtNext">Дальше<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></button></div>'
-      }
+      })
+      h += '</div>'
     }
     h += '</div>'
     return h
@@ -403,7 +419,9 @@
     lines.push('• Готовность: ' + short('pack'))
     lines.push('• Участок: ' + site)
     lines.push('• Старт: ' + short('start'))
-    lines.push('Код: ' + refCode())
+    if (A.area === 'other') lines.push('Проект, если он есть, пришлю следом.')
+    if (A.base === 'geo') lines.push('Отчёт по геологии пришлю следом.')
+    if (refLine()) lines.push(refLine())
     var m = lines.join('\n')
     goals.lastMessage = m
     return m
@@ -413,15 +431,16 @@
     var m = message()
     var h = '<div class="qs qs--final" data-step="6">'
     h += '<h2 class="qs__title" id="qTitle">Куда прислать смету?</h2>'
+    h += '<p class="final__price">Ориентир: дом 100\u00a0м² под\u00a0ключ\u00a0— от\u00a08\u00a0до\u00a012\u00a0млн\u00a0₽. Ваш вариант посчитаем в\u00a0смете.</p>'
     h += '<div class="final__act">' +
       '<button type="button" class="btn btn--y btn--xl" data-msg="tg"><svg viewBox="0 0 20 20" aria-hidden="true" class="fill"><path d="M17.6 3.2 2.6 9c-.9.4-.9 1.1 0 1.4l3.8 1.2 1.4 4.4c.2.6.4.7.9.3l2.1-1.9 4 3c.7.4 1.2.2 1.4-.7l2.5-11.9c.3-1.1-.4-1.6-1.1-1.3zM7.3 11.4l7.6-4.8-6 5.6-.3 2.7z"/></svg>Отправить в Telegram</button>' +
       '<button type="button" class="btn btn--line btn--xl" data-msg="max">Отправить в MAX</button>' +
       '</div>'
     h += '<a class="final__call" href="' + CFG.TEL + '" data-goal="call_final">Или позвоните: <b>' + CFG.PHONE + '</b></a>'
     h += '<p class="qs__hint final__hint">Сообщение уже составлено, вот его текст:</p>'
-    h += '<div class="bubble" aria-label="Текст сообщения"><span class="bubble__who">Вы → BC-RISE</span><pre>' + esc(m.replace(/\nКод: .*$/, '')) + '</pre></div>'
-    h += '<ol class="next"><li><span>1</span>Вы отправляете сообщение</li><li><span>2</span>Если для сметы чего-то не хватит, спросим в том же чате</li><li><span>3</span>Присылаем смету в этот чат</li></ol>'
-    h += '<button type="button" class="restart" id="qRestart">Изменить ответы</button>'
+    h += '<div class="bubble" aria-label="Текст сообщения"><span class="bubble__who">Вы → BC-RISE</span><pre>' + esc(typo(m)).replace(/BC-RISE/g, '<span style="white-space:nowrap">BC-RISE</span>') + '</pre></div>'
+    h += '<ol class="next"><li><span>1</span>Вы отправляете сообщение</li><li><span>2</span>Если для\u00a0сметы чего-то не\u00a0хватит, мы уточним в\u00a0чате</li><li><span>3</span>Смету присылаем туда\u00a0же</li></ol>'
+    h += '<button type="button" class="restart" id="qEdit">Изменить ответы</button><button type="button" class="restart" id="qRestart">Начать заново</button>'
     h += '</div>'
     return h
   }
@@ -462,7 +481,7 @@
     var g = window.gsap
     g.fromTo(vp, { height: oldH }, { height: newH, duration: 0.5, ease: 'power3.inOut', clearProps: 'height' })
     g.to(old, { x: -28 * dir, opacity: 0, duration: 0.28, ease: 'power2.in', onComplete: function () { old.remove() } })
-    var items = $$('.qs__title, .final__act, .qs__hint, .opt, .opt-link, .bubble, .final__call, .next, .restart', wrap)
+    var items = $$('.qs__title, .final__price, .final__act, .qs__hint, .opt, .opt-link, .bubble, .final__call, .next, .restart', wrap)
     g.fromTo(wrap, { x: 32 * dir, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, delay: 0.12, ease: 'expo.out' })
     g.fromTo(items, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, delay: 0.16, stagger: 0.035, ease: 'expo.out', onComplete: function () { busy = false } })
     setTimeout(function () { busy = false }, 900)
@@ -473,16 +492,20 @@
     advancing = false
     card.classList.remove('is-wait')
     step = n
+    save()
+    if (n > 0 && n <= N && dir > 0) goalOnce('quiz_step_' + n)
     chrome()
     mount(step >= N ? finalHTML() : stepHTML(step), dir || 1)
     updateHouse()
-    if (step >= N) goal('quiz_finish')
+    if (step >= N) goalOnce('quiz_finish')
     // на телефоне 3D-дом прилипает под шапкой: держим верх карточки квиза сразу под ним
     var r = card.getBoundingClientRect()
     var mob = window.innerWidth < 960
     var hb = mob ? $('.top').offsetHeight + document.querySelector('.house').offsetHeight + 8 : 90
     if (r.top < hb - 4 || r.top > window.innerHeight * 0.6) {
       var top = window.scrollY + r.top - hb
+      // десктоп: прокручиваем не дальше верха карточки дома, иначе сцена уходит под шапку
+      if (!mob) top = Math.min(top, window.scrollY + $('.hero__grid').getBoundingClientRect().top - $('.top').offsetHeight - 24)
       window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' })
     }
     var t = $('#qTitle', vp.lastElementChild)
@@ -507,11 +530,27 @@
     setTimeout(done, 6000)   // страховка: дальше без сцены, но не дольше 6 с
   }
 
+  // поле района и «Дальше» должны быть видны целиком, но не заезжать под прилипшую сцену
+  function showDistrict() {
+    var d = $('#district')
+    if (!d) return
+    var r = d.getBoundingClientRect(), mob = window.innerWidth < 960
+    var topLim = mob ? $('.house').getBoundingClientRect().bottom + 8 : $('.top').offsetHeight + 12
+    var dy = Math.min(r.bottom + 16 - window.innerHeight, r.top - topLim)
+    if (dy > 0) window.scrollBy({ top: dy, behavior: reduce ? 'auto' : 'smooth' })
+  }
+  // ответы переживают перезагрузку и возврат из мессенджера (только в этой вкладке)
+  function save() {
+    if (demo || qs.get('test')) return
+    try { sessionStorage.setItem('bcr_quiz', JSON.stringify({ a: A, d: district, s: step })) } catch (e) { /* приватный режим */ }
+  }
+
   function choose(v, btn) {
     if (busy || advancing) return
     var s = STEPS[step]
     if (!started) { started = true; goal('quiz_start') }
     A[s.key] = v
+    save()
     $$('.opt, .opt-link', vp.lastElementChild).forEach(function (b) {
       var on = b.getAttribute('data-v') === v
       b.classList.toggle('is-on', on)
@@ -525,6 +564,7 @@
       if (v === 'far') {
         d.classList.add('is-open')
         setTimeout(function () { var i = $('#districtIn'); if (i && window.innerWidth >= 960) i.focus({ preventScroll: true }) }, 250)
+        setTimeout(showDistrict, 40)
         return
       }
       d.classList.remove('is-open')
@@ -537,18 +577,26 @@
     var b = e.target.closest('[data-v]')
     if (b) { choose(b.getAttribute('data-v'), b); return }
     if (e.target.closest('#districtNext')) { go(step + 1, 1); return }
-    if (e.target.closest('#qRestart')) { A = {}; district = ''; updateHouse(); go(0, -1) }
+    if (e.target.closest('#qEdit')) { go(0, -1); return }   // ответы остаются отмеченными
+    if (e.target.closest('#qRestart')) { A = {}; district = ''; go(0, -1) }
   })
   vp.addEventListener('input', function (e) {
-    if (e.target.id === 'districtIn') { district = e.target.value; updateStamp() }
+    if (e.target.id === 'districtIn') { district = e.target.value; updateStamp(); save() }
   })
   vp.addEventListener('keydown', function (e) {
+    var o = e.target.closest && e.target.closest('[role="radio"]'), d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]
+    if (o && d) {
+      var all = $$('[role="radio"]', vp.lastElementChild)
+      all[(all.indexOf(o) + d + all.length) % all.length].focus()
+      e.preventDefault(); return
+    }
     if (e.target.id === 'districtIn' && e.key === 'Enter') { e.preventDefault(); go(step + 1, 1) }
   })
   $('#qBack').addEventListener('click', function () { if (step > 0 && !busy) go(step - 1, -1) })
 
   /* ---------- Мессенджеры ---------- */
   var toastT
+  var SOON = 'Чат ещё подключаем, а\u00a0текст уже скопирован. Пока звоните: ' + CFG.PHONE.replace(/ /g, NB)
   function toast(html) {
     var t = $('#toast')
     t.innerHTML = html
@@ -569,21 +617,22 @@
     var a = e.target.closest('[data-msg]')
     if (!a) return
     e.preventDefault()
-    var m = step >= N ? message() : 'Здравствуйте. Хочу рассчитать дом из газобетона (сайт BC-RISE). Код: ' + refCode()
+    var m = step >= N ? message() : 'Здравствуйте. Посчитайте, пожалуйста, дом из газобетона (сайт BC-RISE).' + (refLine() ? '\n' + refLine() : '')
     var which = a.getAttribute('data-msg')
-    goal(which === 'tg' ? 'send_tg' : 'send_max')
+    // цель — только если чат реально открывается: клик без адреса заявкой не считаем
+    if (which === 'tg' ? CFG.TG_USERNAME : CFG.MAX_LINK) { goal(which === 'tg' ? 'click_tg' : 'click_max'); goalOnce('contact') }
     if (which === 'tg') {
       if (CFG.TG_USERNAME) { window.open('https://t.me/' + encodeURIComponent(CFG.TG_USERNAME) + '?text=' + encodeURIComponent(m), '_blank', 'noopener'); return }
-      copy(m); toast('Текст скопирован. <span class="ph">[ПОДТВЕРДИТЬ: Telegram для заявок]</span>')
+      copy(m); toast(SOON)
     } else {
       copy(m)
       if (CFG.MAX_LINK) { window.open(CFG.MAX_LINK, '_blank', 'noopener'); toast('Текст скопирован. Вставьте его в чат MAX.'); return }
-      toast('Текст скопирован. <span class="ph">[ПОДТВЕРДИТЬ: ссылка MAX]</span>')
+      toast(SOON)
     }
   })
   document.addEventListener('click', function (e) {
     var g = e.target.closest('[data-goal]')
-    if (g) goal(g.getAttribute('data-goal'))
+    if (g) { goal(g.getAttribute('data-goal')); if (/^call_/.test(g.getAttribute('data-goal'))) goalOnce('contact') }
     var q = e.target.closest('[data-to-quiz]')
     if (q) {
       e.preventDefault()
@@ -635,6 +684,20 @@
     STEPS.slice(0, upto).forEach(function (s) { A[s.key] = preset[s.key] })
     step = upto
   }
+  // вернулись в эту вкладку: ответы и шаг на месте
+  if (!demo && !qs.get('test')) {
+    try {
+      var sv = JSON.parse(sessionStorage.getItem('bcr_quiz') || 'null')
+      if (sv && sv.a) {
+        STEPS.forEach(function (s, i) { if (opt(i, sv.a[s.key])) A[s.key] = sv.a[s.key] })
+        district = String(sv.d || '').slice(0, 40)
+        var filled = 0
+        while (filled < N && A[STEPS[filled].key]) filled++
+        step = Math.max(0, Math.min(filled, sv.s | 0))
+        started = filled > 0
+      }
+    } catch (e) { /* приватный режим */ }
+  }
   // ?test=1 — хук для тест-харнесса (_screens/combos.py): мгновенно выставить ответы и шаг
   if (qs.get('test')) {
     goals.applyTest = function (ans, toStep) {
@@ -656,4 +719,33 @@
   vp.appendChild(w0)
   updateHouse(true)
   document.documentElement.classList.add('js')
+
+  /* ---------- Метрика: только с номером счётчика и после согласия ---------- */
+  function startYM() {
+    window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments) }
+    window.ym.l = Date.now()
+    var s = document.createElement('script')
+    s.async = true; s.src = 'https://mc.yandex.ru/metrika/tag.js'
+    document.head.appendChild(s)
+    window.ym(CFG.METRIKA_ID, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true })
+    goals.goals.forEach(function (n) { window.ym(CFG.METRIKA_ID, 'reachGoal', n) })   // что случилось до согласия
+  }
+  if (CFG.METRIKA_ID) {
+    var ck = null
+    try { ck = localStorage.getItem('bcr_cookie') } catch (e) { /* приватный режим */ }
+    if (ck === 'yes') startYM()
+    else if (ck !== 'no') {
+      var bar = document.createElement('div')
+      bar.className = 'cookie'
+      bar.innerHTML = '<p>Считаем посещения через Яндекс Метрику, она использует cookies.</p><button type="button" class="btn btn--y" data-ck="yes">Хорошо</button><button type="button" class="btn btn--line" data-ck="no">Не\u00a0нужно</button>'
+      bar.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-ck]')
+        if (!b) return
+        try { localStorage.setItem('bcr_cookie', b.getAttribute('data-ck')) } catch (er) { /* приватный режим */ }
+        if (b.getAttribute('data-ck') === 'yes') startYM()
+        bar.remove()
+      })
+      document.body.appendChild(bar)
+    }
+  }
 })()

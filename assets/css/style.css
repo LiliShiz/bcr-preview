@@ -578,3 +578,77 @@ h1 {
 }
 .quiz__card.is-wait .opt.is-on .tick { animation: h3dwait 1s ease-in-out infinite alternate; }
 @keyframes h3dwait { to { opacity: .45; } }
+
+/* =========================================================================
+   v26: правки по итогам ревью (24.12.2026)
+   ========================================================================= */
+.sec { scroll-margin-top: var(--top-h); }
+.top__phone { white-space: nowrap; }
+.hero__price { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: 16px; color: var(--on-2); }
+.hero__price b { font-size: 24px; line-height: 1.15; font-weight: 640; letter-spacing: -.02em; color: var(--y); }
+.final__price { margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--on-2); max-width: 52ch; }
+.restart { padding: 11px 0; margin-top: 6px; }
+.restart + .restart { margin-left: 24px; }
+.final__call { padding: 10px 0; margin-top: 4px; }
+.foot a { display: inline-block; padding: 9px 0; line-height: 1.2; border-bottom: 0; text-decoration: underline; text-decoration-color: var(--line-d2); text-underline-offset: 4px; }
+.district.is-open { margin-top: 0; }
+.plan__zoom { display: block; cursor: zoom-in; }
+.h3d__tag--dim b { background: rgba(255,255,255,.88); padding: 3px 5px; border-radius: 3px; text-shadow: none; }
+.h3d.is-night .h3d__tag--dim b { color: var(--ink); text-shadow: none; }
+/* пункты — не шаги по порядку, номера убраны */
+.rules li, .rules li:first-child { padding-left: 0; }
+.rules li::before { display: none; }
+/* пока скрипт не отрисовал первый вопрос, держим его высоту: страница не прыгает */
+html:not(.js) .quiz__viewport { min-height: 300px; }
+
+.cookie { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 70; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 16px; border-radius: var(--r-s); background: var(--g0); color: var(--on); border: 1px solid var(--line-d2); }
+.cookie p { flex: 1 1 220px; font-size: 14px; line-height: 1.4; }
+.cookie .btn { --h: 44px; }
+.cookie .btn--line { color: var(--on); border-color: var(--line-d2); }
+@media (min-width: 768px) { .cookie { left: auto; right: 24px; bottom: 24px; max-width: 560px; } }
+
+@media (min-width: 960px) {
+  .hero__price b { font-size: 30px; }
+  .plan__tap { display: none; }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  h1 { font-size: 44px; }
+  .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 470px); column-gap: 40px; }
+  .final__act { grid-template-columns: 1fr; }
+}
+/* невысокий ноутбук: карточка дома помещается целиком */
+@media (min-width: 960px) and (max-height: 940px) {
+  .house__note { display: none; }
+  .stamp__row { min-height: 36px; }
+  .hero { padding-top: 28px; }
+}
+@media (max-width: 959px) {
+  .hero__price { margin-top: 8px; font-size: 14.5px; gap: 2px 12px; }
+  .hero__price b { font-size: 19px; }
+  .hero__lead { margin-top: 6px; font-size: 14.5px; }
+  /* первый шаг: сцена ниже, плитки компактнее — все четыре площади видны без прокрутки */
+  .hero.is-q0 .h3d { height: clamp(176px, 27svh, 270px); }
+  .opt--area { min-height: 64px; padding: 9px 12px; }
+  .opt__big { font-size: 28px; }
+  .opt__sub { font-size: 13.5px; }
+  .opt--area .opt__sub { font-size: 13px; }
+  .opt--area .tick { top: 9px; }
+  .opt__tag { bottom: 11px; }
+}
+@media (max-width: 350px) { .brand__name { font-size: 14px; } .top__phone { font-size: 13px; padding: 8px; gap: 6px; } }
+/* телефон боком: сцена не занимает весь экран */
+@media (max-width: 959px) and (max-height: 500px) { .house { position: static; } }
+@media (max-width: 959px) { .hero.is-q0 .qs__hint { display: none; } .hero.is-q0 .quiz__viewport { margin-top: 10px; } }
+@media (max-width: 385px) { h1 { font-size: 27px; } }
+@media (min-width: 769px) {
+  .h3d__cap { overflow: hidden; }
+  .h3d__bar { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; border-radius: 0; }
+}
+@media (max-width: 385px) { .opt__tag { display: none; } }
+.nb { white-space: nowrap; }
+@media (min-width: 960px) {
+  /* планировка: слева текст держится на месте, справа чертёж и дом друг под другом, без пустого угла */
+  .plan__text { grid-row: 1 / span 2; position: sticky; top: calc(var(--top-h) + 32px); }
+  .plan__fig { grid-column: 2; grid-row: 1; }
+  .plan__ext { grid-column: 2; grid-row: 2; }
+}

@@ -4,15 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Дом 100 м² из газобетона под ключ, Екатеринбург и до 50 км | BC-RISE</title>
-<meta name="description" content="Дом из газобетона под ключ или тёплый контур. Площадь и планировку подберём под вашу семью, свой проект тоже посчитаем. Екатеринбург и до 50 км. 5 вопросов, и смета придёт в Telegram или MAX.">
+<meta name="description" content="Дом 100 м² из газобетона под ключ, от 8 до 12 млн ₽. Екатеринбург и до 50 км. Ответьте на 5 вопросов, и мы пришлём смету в Telegram или MAX.">
 <meta name="theme-color" content="#1E2125">
 <link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=25">
-<link rel="preload" href="assets/js/scene3d.js?v=25" as="script">
-<link rel="preload" href="assets/img/h3d-poster-m.webp?v=14" as="image" type="image/webp" media="(max-width: 768px)">
+<link rel="stylesheet" href="assets/css/style.css?v=26">
+<link rel="preload" href="assets/js/scene3d.js?v=26" as="script">
+<link rel="preload" href="assets/img/h3d-poster-mw.webp?v=14" as="image" type="image/webp" media="(max-width: 768px)">
 <link rel="preload" href="assets/img/h3d-poster-w.webp?v=14" as="image" type="image/webp" media="(min-width: 769px) and (max-width: 959px)">
 <link rel="preload" href="assets/img/h3d-poster-d.webp?v=14" as="image" type="image/webp" media="(min-width: 960px)">
-<link rel="icon" href="assets/img/logo-mark.png">
+<link rel="icon" href="assets/img/icon-120.png" sizes="120x120" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<!-- og:url и og:image: при переезде на боевой домен заменить адрес -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Дом 100 м² из газобетона под ключ, от 8 до 12 млн ₽">
+<meta property="og:description" content="Екатеринбург и до 50 км. Ответьте на 5 вопросов, и мы пришлём смету в Telegram или MAX.">
+<meta property="og:url" content="https://lilishiz.github.io/bcr-preview/">
+<meta property="og:image" content="https://lilishiz.github.io/bcr-preview/assets/img/og.jpg?v=26">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="skip" href="#quiz">К расчёту</a>
@@ -27,7 +38,7 @@
     </a>
     <a class="top__phone" href="tel:+73433821692" data-goal="call_header">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.6 2.5 4.3 3.2c-.8.3-1.3 1.1-1.2 2 .6 5.6 5.1 10.1 10.7 10.7.9.1 1.7-.4 2-1.2l.7-2.3-3.4-1.8-1.6 1.6a8.6 8.6 0 0 1-4-4l1.6-1.6z"/></svg>
-      <span>+7 (343) 382-16-92</span>
+      <span>+7&nbsp;(343)&nbsp;382-16-92</span>
     </a>
   </div>
 </header>
@@ -38,8 +49,8 @@
   <div class="wrap hero__grid">
     <div class="hero__head">
       <h1 id="h1">Дом 100&nbsp;м² из&nbsp;газобетона под&nbsp;ключ</h1>
-      <p class="hero__lead"><span class="d-only">Площадь, планировку и&nbsp;отделку подберём под вашу семью, свой проект тоже посчитаем. Ответьте на 5 вопросов, и мы пришлём смету в Telegram или MAX.</span><span class="m-only">Планировка под вашу семью. 5 вопросов — смета в Telegram или MAX.</span></p>
-      <p class="hero__meta"><span>Екатеринбург и&nbsp;до&nbsp;50&nbsp;км</span><span>BC-RISE: промышленные здания с&nbsp;2007&nbsp;года</span></p>
+      <p class="hero__price"><b>От&nbsp;8 до&nbsp;12&nbsp;млн&nbsp;₽</b> <span>Екатеринбург и&nbsp;до&nbsp;50&nbsp;км</span></p>
+      <p class="hero__lead"><span class="d-only">Площадь и&nbsp;планировку подберём под&nbsp;вашу семью. </span>Ответьте на&nbsp;5&nbsp;вопросов, и&nbsp;мы пришлём смету в&nbsp;Telegram или&nbsp;MAX.</p>
     </div>
 
     <!-- Живая сводка: 3D-дом собирается по ответам -->
@@ -48,11 +59,11 @@
         <div class="house__bar">
           <span class="house__title">Ваш дом</span>
           <span class="house__chips" id="houseChips" aria-hidden="true"></span>
-          <span class="house__state" id="houseState">участок</span>
+          <span class="house__state" id="houseState">ждём ответов</span>
         </div>
         <div class="h3d" id="h3d" role="img" aria-label="Дом из газобетона собирается по этапам по мере ответов">
-          <div class="h3d__cap" id="h3dCap" aria-hidden="true"><span class="h3d__k" id="h3dK">Участок</span><span class="h3d__b" id="h3dB"></span><span class="h3d__t" id="h3dT">Контур дома 12,4 × 10 м</span><span class="h3d__bar"><i id="h3dBar"></i></span></div>
-          <span class="h3d__hint" id="h3dHint" aria-hidden="true">Дом можно покрутить</span>
+          <div class="h3d__cap" id="h3dCap" aria-hidden="true"><span class="h3d__k" id="h3dK">Участок</span><span class="h3d__b" id="h3dB"></span><span class="h3d__t" id="h3dT">Размер дома 12,4 × 10 м</span><span class="h3d__bar"><i id="h3dBar"></i></span></div>
+          <span class="h3d__hint" id="h3dHint" aria-hidden="true">Сцену можно покрутить</span>
           <span class="h3d__load" id="h3dLoad" aria-hidden="true"></span>
         </div>
         <script>/* v14: постер под канвасом = первый кадр сцены для этой пропорции канваса (кадр «семья» ≤ 768 px, «разметка» шире) */
@@ -68,7 +79,7 @@
           <div class="stamp__row" data-k="site"><dt>Участок</dt><dd>—</dd></div>
           <div class="stamp__row" data-k="start"><dt>Старт</dt><dd>—</dd></div>
         </dl>
-        <p class="house__note">Схема по&nbsp;вашим ответам. Площадь и&nbsp;планировку подберём под вас.</p>
+        <p class="house__note">Схема по&nbsp;вашим ответам. Точный вид дома определит проект.</p>
       </div>
     </aside>
 
@@ -88,93 +99,93 @@
           <!-- шаги рендерит assets/js/app.js; без JS видна подсказка ниже -->
           <noscript><p class="quiz__noscript">Расчёт работает с включённым JavaScript. Позвоните: <a href="tel:+73433821692">+7 (343) 382-16-92</a></p></noscript>
         </div>
-        <p class="quiz__foot">Телефон не&nbsp;спрашиваем. Сообщение уйдёт, только когда вы&nbsp;сами нажмёте «Отправить» в&nbsp;мессенджере.</p>
+        <p class="quiz__foot">Телефон не&nbsp;спрашиваем. Сообщение уйдёт, только когда вы&nbsp;сами отправите его из&nbsp;мессенджера.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============ 2. ПЛАНИРОВКА ============ -->
-<section class="sec plan" aria-labelledby="planH">
+<section class="sec plan" id="plan" aria-labelledby="planH">
   <div class="wrap plan__grid">
     <div class="plan__text">
       <h2 id="planH">Планировку делаем под вашу семью</h2>
-      <p class="sec__lead">Ниже пример на&nbsp;102&nbsp;м²: 3&nbsp;спальни, кабинет для работы из&nbsp;дома и&nbsp;терраса. С&nbsp;него удобно начать расчёт, а&nbsp;дальше меняем под вас: число комнат, площадь, окна, террасу. Есть свой проект? Посчитаем по&nbsp;нему.</p>
+      <p class="sec__lead">Пример дома на&nbsp;102&nbsp;м²: 3&nbsp;спальни, кабинет для&nbsp;работы из&nbsp;дома и&nbsp;терраса. Его можно взять за&nbsp;основу и&nbsp;поменять число комнат, площадь, окна, террасу.</p>
       <ul class="rooms">
         <li><b>14,4&nbsp;м²</b><span>спальня родителей, детские 9,4 и&nbsp;9,3&nbsp;м²</span></li>
-        <li class="rooms__y"><b>5,1&nbsp;м²</b><span>кабинет с&nbsp;окном и&nbsp;дверью, поместятся два рабочих стола</span></li>
+        <li class="rooms__y"><b>5,1&nbsp;м²</b><span>кабинет с&nbsp;окном и&nbsp;дверью: в&nbsp;нём поместятся два рабочих стола</span></li>
         <li><b>34,7&nbsp;м²</b><span>кухня-гостиная, из&nbsp;неё выход на&nbsp;террасу 12,5&nbsp;м²</span></li>
-        <li><b>2&nbsp;санузла</b><span>с&nbsp;ванной у&nbsp;спален, с&nbsp;душем у&nbsp;входа</span></li>
+        <li><b>2&nbsp;санузла</b><span>один с&nbsp;ванной у&nbsp;спален, второй с&nbsp;душем у&nbsp;входа</span></li>
         <li><b>Тамбур</b><span>и&nbsp;гардероб: куртки и&nbsp;обувь остаются у&nbsp;двери</span></li>
         <li><b>5,8&nbsp;м²</b><span>котельная-постирочная: котёл, бойлер, стиральная машина</span></li>
       </ul>
     </div>
     <figure class="plan__fig">
-      <img src="assets/img/plan100-1280.webp?v=25" srcset="assets/img/plan100-720.webp?v=25 720w, assets/img/plan100-1280.webp?v=25 1280w" sizes="(min-width: 960px) 52vw, 92vw" width="1280" height="1257" alt="Пример планировки дома 12,4 на 10 метров: три спальни, кабинет, кухня-гостиная с выходом на террасу, два санузла, тамбур, гардероб, котельная" loading="lazy" decoding="async">
-      <figcaption>Пример планировки. Вашу соберём под вас при проектировании.</figcaption>
+      <a class="plan__zoom" href="assets/img/plan100-1280.webp?v=26" target="_blank" rel="noopener" aria-label="Открыть планировку крупно"><img src="assets/img/plan100-1280.webp?v=26" srcset="assets/img/plan100-720.webp?v=26 720w, assets/img/plan100-1280.webp?v=26 1280w" sizes="(min-width: 960px) 52vw, 92vw" width="1280" height="1257" alt="Пример планировки дома 12,4 на 10 метров: три спальни, кабинет, кухня-гостиная с выходом на террасу, два санузла, тамбур, гардероб, котельная" loading="lazy" decoding="async"></a>
+      <figcaption>Пример планировки. Вашу нарисуем при&nbsp;проектировании. <span class="plan__tap">Нажмите на&nbsp;план, чтобы открыть его крупно.</span></figcaption>
     </figure>
     <figure class="plan__ext">
-      <img src="assets/img/viz-house-960.webp?v=25" srcset="assets/img/viz-house-480.webp?v=25 480w, assets/img/viz-house-960.webp?v=25 960w" sizes="(min-width: 960px) 34vw, 92vw" width="960" height="600" alt="Визуализация: одноэтажный дом из газобетона под штукатуркой, металлическая кровля, терраса из доски" loading="lazy" decoding="async">
-      <figcaption>«Дом&nbsp;100» под ключ, вид с&nbsp;террасы. Визуализация.</figcaption>
+      <img src="assets/img/viz-house-960.webp?v=26" srcset="assets/img/viz-house-480.webp?v=26 480w, assets/img/viz-house-960.webp?v=26 960w" sizes="(min-width: 960px) 52vw, 92vw" width="960" height="600" alt="Визуализация: одноэтажный оштукатуренный дом с двускатной металлической кровлей и деревянной террасой" loading="lazy" decoding="async">
+      <figcaption>Дом 100&nbsp;м² под&nbsp;ключ со&nbsp;стороны террасы. Визуализация.</figcaption>
     </figure>
   </div>
 </section>
 
 <!-- ============ 3. КТО СТРОИТ ============ -->
-<section class="sec who" aria-labelledby="whoH">
+<section class="sec who" id="who" aria-labelledby="whoH">
   <div class="wrap who__grid">
     <div class="who__head">
-      <h2 id="whoH">Дом строим по&nbsp;правилам промышленной стройки: проект, акты, журнал работ</h2>
-      <p class="sec__lead">BC-RISE строит промышленные здания: от&nbsp;разрешительной документации и&nbsp;геодезии до&nbsp;ввода в&nbsp;эксплуатацию. Начинали в&nbsp;2007&nbsp;году, в&nbsp;2019-м компания стала BC-RISE.</p>
+      <h2 id="whoH">Дом строим как&nbsp;промышленный объект: смета, договор, акт на&nbsp;каждый этап</h2>
+      <p class="sec__lead">BC-RISE ведёт промышленные стройки целиком: от&nbsp;документов и&nbsp;геодезии до&nbsp;ввода в&nbsp;эксплуатацию. С&nbsp;2007&nbsp;года в&nbsp;промышленном строительстве.</p>
     </div>
     <ol class="rules">
-      <li><div><b>Сначала смета и&nbsp;договор, потом оплата</b><p>Платить ничего не&nbsp;нужно, пока вы&nbsp;не&nbsp;увидели смету и&nbsp;договор по&nbsp;своему дому.</p></div></li>
-      <li><div><b>Акт на&nbsp;каждый этап и&nbsp;журнал работ</b><p>В&nbsp;журнал записываем, что и&nbsp;когда сделано по&nbsp;вашему дому. Если через пару зим появится вопрос к&nbsp;фундаменту или стенам, ответ будет в&nbsp;бумагах, и&nbsp;прораба искать не&nbsp;придётся.</p></div></li>
-      <li><div><b>За&nbsp;весь дом под ключ отвечает BC-RISE</b><p>Фундамент, коробку и&nbsp;отделку делает одна компания. С&nbsp;любым вопросом по&nbsp;дому —&nbsp;к&nbsp;одному подрядчику.</p></div></li>
-      <li><div><b>Звоните на&nbsp;прямой номер</b><p><a href="tel:+73433821692" data-goal="call_who">+7&nbsp;(343)&nbsp;382-16-92</a> —&nbsp;городской номер BC-RISE. Трубку берёт Алексей.</p></div></li>
-      <li><div><b>Раньше строили только для&nbsp;своих. Теперь строим и&nbsp;для&nbsp;вас</b><p>Частные дома мы&nbsp;строили друзьям и&nbsp;знакомым, их&nbsp;фото и&nbsp;адреса не&nbsp;публикуем. Весной 2027 в&nbsp;Кадниково начинаем первый дом для&nbsp;заказчика со&nbsp;стороны, сейчас готовим договор. Поэтому всё по&nbsp;вашему дому фиксируем в&nbsp;смете, договоре и&nbsp;актах.</p></div></li>
+      <li><div><b>Сначала смета и&nbsp;договор, потом оплата</b><p>До&nbsp;подписания договора вы&nbsp;ничего не&nbsp;платите.</p></div></li>
+      <li><div><b>Акт на&nbsp;каждый этап и&nbsp;журнал работ</b><p>В&nbsp;журнал записываем, что и&nbsp;когда сделано по&nbsp;вашему дому. Если через пару зим по&nbsp;стене пойдёт трещина, по&nbsp;журналу будет видно, как и&nbsp;когда её&nbsp;клали.</p></div></li>
+      <li><div><b>За&nbsp;весь дом под ключ отвечает BC-RISE</b><p>Фундамент, стены, кровля и&nbsp;отделка&nbsp;— по&nbsp;одному договору. С&nbsp;любым вопросом по&nbsp;дому обращаетесь к&nbsp;нам.</p></div></li>
+      <li><div><b>Звоните на&nbsp;прямой номер</b><p><a href="tel:+73433821692" data-goal="call_who">+7&nbsp;(343)&nbsp;382-16-92</a>&nbsp;— городской номер <span class="nb">BC-RISE</span>. Трубку берёт Алексей.</p></div></li>
+      <li><div><b>Раньше строили только для&nbsp;своих. Теперь строим и&nbsp;для&nbsp;вас</b><p>Частные дома мы&nbsp;строили друзьям и&nbsp;знакомым. Теперь берём заказы и&nbsp;от&nbsp;тех, с&nbsp;кем ещё не&nbsp;знакомы. Весной 2027&nbsp;года планируем начать дом в&nbsp;Кадниково, сейчас готовим по&nbsp;нему договор.</p></div></li>
     </ol>
   </div>
 </section>
 
 <!-- ============ 4. ИЗ ЧЕГО ДОМ ============ -->
-<section class="sec spec" aria-labelledby="specH">
+<section class="sec spec" id="spec" aria-labelledby="specH">
   <div class="wrap">
     <div class="spec__head">
-      <h2 id="specH">Фундамент по&nbsp;грунту, стены из&nbsp;газоблока, кровля из&nbsp;металла</h2>
+      <h2 id="specH">Фундамент по&nbsp;грунту, стены из&nbsp;газобетона, кровля из&nbsp;металла</h2>
       <p class="sec__lead">Чтобы стены из&nbsp;газобетона не&nbsp;трескались, фундамент выбираем под грунт вашего участка: плита или сваи.</p>
     </div>
     <ul class="spec__cards">
-      <li class="scard"><img src="assets/img/viz-found-960.webp?v=25" srcset="assets/img/viz-found-480.webp?v=25 480w, assets/img/viz-found-960.webp?v=25 960w" sizes="(min-width: 960px) 23vw, 46vw" width="960" height="720" alt="Визуализация: утеплитель уложен под плиту УШП" loading="lazy" decoding="async">
+      <li class="scard"><img src="assets/img/viz-found-960.webp?v=26" srcset="assets/img/viz-found-480.webp?v=26 480w, assets/img/viz-found-960.webp?v=26 960w" sizes="(min-width: 960px) 23vw, 46vw" width="960" height="720" alt="Визуализация: арматура и трубы тёплого пола перед заливкой плиты" loading="lazy" decoding="async">
         <span class="scard__k">Фундамент</span><span class="scard__v">УШП (утеплённая плита), буронабивные сваи с&nbsp;ростверком или забивные сваи</span></li>
-      <li class="scard"><img src="assets/img/viz-walls-960.webp?v=25" srcset="assets/img/viz-walls-480.webp?v=25 480w, assets/img/viz-walls-960.webp?v=25 960w" sizes="(min-width: 960px) 23vw, 46vw" width="960" height="720" alt="Визуализация: кладка стен и перегородок из газобетонного блока" loading="lazy" decoding="async">
-        <span class="scard__k">Стены</span><span class="scard__v">Газобетонный блок</span></li>
-      <li class="scard"><img src="assets/img/viz-roof-960.webp?v=25" srcset="assets/img/viz-roof-480.webp?v=25 480w, assets/img/viz-roof-960.webp?v=25 960w" sizes="(min-width: 960px) 23vw, 46vw" width="960" height="720" alt="Визуализация: стропила и металлическая кровля на коробке из газоблока" loading="lazy" decoding="async">
+      <li class="scard"><img src="assets/img/viz-walls-960.webp?v=26" srcset="assets/img/viz-walls-480.webp?v=26 480w, assets/img/viz-walls-960.webp?v=26 960w" sizes="(min-width: 960px) 23vw, 46vw" width="960" height="720" alt="Визуализация: кладка стен и перегородок из газобетонного блока" loading="lazy" decoding="async">
+        <span class="scard__k">Стены</span><span class="scard__v">Газобетон</span></li>
+      <li class="scard"><img src="assets/img/viz-roof-960.webp?v=26" srcset="assets/img/viz-roof-480.webp?v=26 480w, assets/img/viz-roof-960.webp?v=26 960w" sizes="(min-width: 960px) 23vw, 46vw" width="960" height="720" alt="Визуализация: стропила и металлическая кровля на стенах из газобетона" loading="lazy" decoding="async">
         <span class="scard__k">Кровля</span><span class="scard__v">Металл</span></li>
-      <li class="scard"><img src="assets/img/viz-facade-960.webp?v=25" srcset="assets/img/viz-facade-480.webp?v=25 480w, assets/img/viz-facade-960.webp?v=25 960w" sizes="(min-width: 960px) 23vw, 46vw" width="960" height="720" alt="Визуализация: дом с оштукатуренным фасадом и террасой" loading="lazy" decoding="async">
+      <li class="scard"><img src="assets/img/viz-facade-960.webp?v=26" srcset="assets/img/viz-facade-480.webp?v=26 480w, assets/img/viz-facade-960.webp?v=26 960w" sizes="(min-width: 960px) 23vw, 46vw" width="960" height="720" alt="Визуализация: утепление и штукатурка фасада" loading="lazy" decoding="async">
         <span class="scard__k">Фасад</span><span class="scard__v">Утеплитель и&nbsp;штукатурка</span></li>
     </ul>
-    <p class="spec__note">Изображения —&nbsp;визуализации, а&nbsp;не&nbsp;фото наших объектов.</p>
+    <p class="spec__note">Изображения&nbsp;— визуализации, а&nbsp;не&nbsp;фото наших объектов.</p>
   </div>
 </section>
 
 <!-- ============ 5. FAQ ============ -->
-<section class="sec faq" aria-labelledby="faqH">
+<section class="sec faq" id="faq" aria-labelledby="faqH">
   <div class="wrap faq__grid">
     <div class="sec__head">
       <h2 id="faqH">Частые вопросы: цена, участок, свой проект</h2>
     </div>
     <div class="faq__list">
       <details class="qa"><summary>Сколько стоит дом 100&nbsp;м²?<i aria-hidden="true"></i></summary>
-        <div class="qa__a"><p><b>Дом 100&nbsp;м² под ключ&nbsp;— от&nbsp;8 до&nbsp;12&nbsp;млн&nbsp;₽.</b> Сумма зависит от&nbsp;площади, фундамента (плита или сваи) и&nbsp;готовности: тёплый контур или под ключ. Нужна другая площадь, посчитаем и&nbsp;её. Точную цифру пришлём в&nbsp;смете по&nbsp;вашим ответам.</p></div></details>
+        <div class="qa__a"><p><b>Дом 100&nbsp;м² под ключ&nbsp;— от&nbsp;8 до&nbsp;12&nbsp;млн&nbsp;₽.</b> Сумма зависит от&nbsp;планировки, фундамента и&nbsp;отделки. По&nbsp;вашим ответам пришлём предварительную смету, а&nbsp;фундамент уточним, когда узнаем грунт. Тёплый контур без&nbsp;отделки считаем отдельно.</p></div></details>
       <details class="qa"><summary>Участка ещё нет. Есть смысл считать?<i aria-hidden="true"></i></summary>
         <div class="qa__a"><p>Да. Стены, кровлю и&nbsp;отделку посчитаем по&nbsp;площади и&nbsp;готовности. Фундамент добавим в&nbsp;смету, когда появится участок и&nbsp;станет понятен грунт.</p></div></details>
-      <details class="qa"><summary>Есть свой проект или нужен дом больше 150&nbsp;м²?<i aria-hidden="true"></i></summary>
-        <div class="qa__a"><p>Посчитаем по&nbsp;вашему проекту, пришлите его в&nbsp;чат вместе с&nbsp;ответами. Проекта нет? Планировку соберём под вас.</p></div></details>
+      <details class="qa"><summary>Есть свой проект или нужен дом больше 150&nbsp;м². Посчитаете?<i aria-hidden="true"></i></summary>
+        <div class="qa__a"><p>Да, посчитаем. Отметьте в&nbsp;расчёте «Свой проект или больше 150&nbsp;м²». Проект пришлите в&nbsp;чат вместе с&nbsp;ответами, а&nbsp;если его нет, напишите примерную площадь.</p></div></details>
       <details class="qa"><summary>Можно заказать только коробку?<i aria-hidden="true"></i></summary>
-        <div class="qa__a"><p>Да. Отметьте в&nbsp;расчёте «Тёплый контур»: в&nbsp;смете будет коробка без отделки.</p></div></details>
+        <div class="qa__a"><p>Да. Отметьте в&nbsp;расчёте «Тёплый контур»: в&nbsp;смете будут стены, кровля, окна и&nbsp;входная дверь без&nbsp;отделки.</p></div></details>
       <details class="qa"><summary>Можно построить в&nbsp;ипотеку?<i aria-hidden="true"></i></summary>
-        <div class="qa__a"><p>Пока нет. Для ипотеки на&nbsp;строительство банк должен аккредитовать подрядчика, а&nbsp;у&nbsp;BC-RISE аккредитации ещё нет. Сейчас строим на&nbsp;собственные средства заказчика. Смету пришлём в&nbsp;любом случае: с&nbsp;ней проще планировать бюджет.</p></div></details>
+        <div class="qa__a"><p>Пока нет. Для ипотеки на&nbsp;строительство банк должен аккредитовать подрядчика, а&nbsp;у&nbsp;BC-RISE аккредитации ещё нет. Поэтому сейчас берёмся только за&nbsp;дома, которые заказчик оплачивает своими деньгами.</p></div></details>
     </div>
   </div>
 </section>
@@ -183,13 +194,13 @@
 <section class="end" aria-labelledby="endH">
   <div class="wrap end__in">
     <div>
-      <h2 id="endH">Смета на ваш дом: 5 вопросов и одно сообщение</h2>
-      <p>Пока присматриваетесь к&nbsp;дому вместо квартиры? Смета покажет, во&nbsp;сколько он&nbsp;обойдётся именно вам. Телефон не&nbsp;нужен: ответы уйдут сообщением, когда вы&nbsp;сами его отправите.</p>
+      <h2 id="endH">Смета на&nbsp;ваш дом: 5&nbsp;вопросов и&nbsp;одно сообщение</h2>
+      <p>Выбираете между квартирой и&nbsp;домом? Смета покажет, во&nbsp;сколько обойдётся дом. Телефон для&nbsp;расчёта не&nbsp;нужен.</p>
     </div>
     <div class="end__act">
       <a class="btn btn--y" href="#quiz" data-to-quiz>Посчитать мой дом
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></a>
-      <a class="btn btn--line" href="tel:+73433821692" data-goal="call_end">+7 (343) 382-16-92</a>
+      <a class="btn btn--line" href="tel:+73433821692" data-goal="call_end">+7&nbsp;(343)&nbsp;382-16-92</a>
     </div>
   </div>
 </section>
@@ -200,13 +211,13 @@
     <div>
       <b>BC-RISE</b><br>
       Индивидуальный предприниматель Власов Илья Петрович<br>
-      ИНН 744406150538 · ОГРНИП 310745629100032<br>
-      Адрес регистрации: <span class="ph">[ЮРАДРЕС]</span>
+      ИНН 744406150538 · ОГРНИП 310745629100032
+      <!-- ДО ЗАПУСКА: адрес и e-mail от заказчика -->
     </div>
     <div>
-      <a href="tel:+73433821692">+7 (343) 382-16-92</a><br>
-      <a href="#" data-msg="tg">Telegram</a> · <a href="#" data-msg="max">MAX</a><br>
-      <a href="#" class="muted">Политика конфиденциальности</a> <span class="ph">[ССЫЛКА]</span>
+      <a href="tel:+73433821692" data-goal="call_foot">+7&nbsp;(343)&nbsp;382-16-92</a><br>
+      <a href="#" data-msg="tg">Telegram</a> · <a href="#" data-msg="max">MAX</a>
+      <!-- ДО ЗАПУСКА: ссылка на политику обработки данных (черновик в review-v24/legal.md, 7.1) -->
     </div>
     <p class="foot__small">Информация на&nbsp;сайте&nbsp;— не&nbsp;публичная оферта.</p>
   </div>
@@ -252,6 +263,6 @@ function bcrEarlyGL() {
 })()
 </script>
 <script src="assets/vendor/gsap.min.js" defer fetchpriority="high"></script>
-<script src="assets/js/app.js?v=25" defer fetchpriority="high"></script>
+<script src="assets/js/app.js?v=26" defer fetchpriority="high"></script>
 </body>
 </html>
