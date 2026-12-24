@@ -36,8 +36,8 @@
   var STEPS = [
     {
       key: 'area', kind: 'area',
-      title: 'Какой площади нужен дом?',
-      hint: 'Точная цифра не нужна: выберите ближайшую.',
+      title: 'Сколько метров нужно семье?',
+      hint: 'Выберите ближайшую площадь. Схема покажет дом такого размера.',
       options: [
         { v: 'a80', big: '80', sub: 'до 80 м²', short: 'до 80 м²' },
         { v: 'a100', big: '100', sub: '80–100 м²', short: '80–100 м²', tag: 'чаще ищут' },
@@ -48,39 +48,39 @@
     },
     {
       key: 'base', kind: 'list',
-      title: 'Что известно про грунт?',
-      hint: 'От грунта зависит фундамент: плита УШП или сваи.',
+      title: 'Что известно про грунт на участке?',
+      hint: 'От грунта зависит фундамент: утеплённая плита (УШП) или сваи.',
       options: [
-        { v: 'unknown', label: 'Не знаю', sub: 'Тип фундамента предложим, когда узнаем грунт', short: 'подобрать по грунту', rec: true },
+        { v: 'unknown', label: 'Не знаю', sub: 'Предложим фундамент, когда узнаем грунт', short: 'подобрать по грунту', rec: true },
         { v: 'geo', label: 'Есть геология участка', sub: 'Пришлите отчёт в чат вместе с ответами', short: 'по геологии' },
-        { v: 'ushp', label: 'Хочу УШП', sub: 'Утеплённая плита, если позволяет грунт', short: 'УШП' },
+        { v: 'ushp', label: 'Хочу плиту УШП', sub: 'Сделаем, если грунт позволяет', short: 'УШП' },
         { v: 'piles', label: 'Хочу на сваях', sub: 'Буронабивные с ростверком или забивные', short: 'сваи' },
       ],
     },
     {
       key: 'pack', kind: 'list',
-      title: 'В какой готовности нужен дом?',
-      hint: 'От этого зависит, что войдёт в смету. [ПОДТВЕРДИТЬ: состав вариантов]',
+      title: 'В какой готовности сдать дом?',
+      hint: 'От этого зависит, что войдёт в смету.',
       options: [
-        { v: 'turnkey', label: 'Под ключ', sub: 'Всё из тёплого контура, плюс инженерия и отделка', short: 'под ключ' },
-        { v: 'warm', label: 'Тёплый контур', sub: 'Фундамент, стены, кровля, окна и входная дверь. Отделка и инженерия — за вами', short: 'тёплый контур' },
-        { v: 'undecided', label: 'Пока не решил', sub: 'Посчитаем оба варианта', short: 'сравнить оба' },
+        { v: 'turnkey', label: 'Под ключ', sub: 'От фундамента до отделки: вешаете шторы и заезжаете', short: 'под ключ' },
+        { v: 'warm', label: 'Тёплый контур', sub: 'Коробка без отделки. Что в неё войдёт, распишем в смете', short: 'тёплый контур' },
+        { v: 'undecided', label: 'Сравнить оба', sub: 'Пришлём смету на оба варианта', short: 'сравнить оба' },
       ],
     },
     {
       key: 'site', kind: 'list',
       title: 'Где будет стройка?',
-      hint: 'Работаем в Екатеринбурге и до 50 км от города.',
+      hint: 'Строим в Екатеринбурге и до 50 км от города.',
       options: [
         { v: 'near', label: 'Участок есть, до 50 км от Екатеринбурга', short: 'до 50 км', ico: 'in' },
-        { v: 'far', label: 'Участок есть, но дальше 50 км', sub: 'Напишите район, и мы скажем, возьмёмся ли', short: 'дальше 50 км', ico: 'out' },
-        { v: 'none', label: 'Участок пока подбираю', sub: 'Дом посчитаем и без участка', short: 'подбираю', ico: 'q' },
+        { v: 'far', label: 'Участок есть, дальше 50 км', sub: 'Напишите район, ответим, возьмёмся ли', short: 'дальше 50 км', ico: 'out' },
+        { v: 'none', label: 'Участок ещё выбираю', sub: 'Посчитаем дом, фундамент добавим, когда будет участок', short: 'подбираю', ico: 'q' },
       ],
     },
     {
       key: 'start', kind: 'list', cols: 2,
       title: 'Когда хотите начать?',
-      hint: 'Если даты пока нет, так и отметьте.',
+      hint: 'Даты пока нет? Так и отметьте, смету всё равно пришлём.',
       options: [
         { v: 'winter', label: 'Этой зимой', short: 'этой зимой' },
         { v: 'spring', label: 'Весной 2027', short: 'весна 2027' },
@@ -272,7 +272,7 @@
     h3dEl.classList.add('is-fallback')
     if (window.__bcr.onSceneReady) setTimeout(window.__bcr.onSceneReady, 0)
     var pic = document.createElement('picture')
-    pic.innerHTML = '<source srcset="assets/img/house-final.webp?v=14" type="image/webp"><img class="h3d__fallback" src="assets/img/house-final.png?v=14" alt="Дом из газобетона под ключ: визуализация" width="1080" height="900" decoding="async">'
+    pic.innerHTML = '<source srcset="assets/img/house-final.webp?v=15" type="image/webp"><img class="h3d__fallback" src="assets/img/house-final.png?v=15" alt="Дом из газобетона под ключ: визуализация" width="1080" height="900" decoding="async">'
     h3dEl.insertBefore(pic, h3dEl.firstChild)
     $('#h3dHint').style.display = 'none'
     placeCap()
@@ -291,7 +291,7 @@
     var save = navigator.connection && navigator.connection.saveData
     if (!hasWebGL() || save || qs.get('nogl')) { fallback(); return }
     var sc = document.createElement('script')
-    sc.src = 'assets/js/scene3d.js?v=14'
+    sc.src = 'assets/js/scene3d.js?v=15'
     sc.async = true
     sc.onload = function () {
       try {
@@ -387,7 +387,7 @@
   }
 
   function message() {
-    var lines = ['Здравствуйте. Хочу смету на дом из газобетона (сайт BC-RISE).']
+    var lines = ['Здравствуйте. Посчитайте, пожалуйста, дом из газобетона (сайт BC-RISE).']
     var site = short('site') + (A.site === 'far' && district.trim() ? ', ' + district.trim().slice(0, 40) : '')
     lines.push('• Площадь: ' + short('area'))
     lines.push('• Фундамент: ' + short('base'))
@@ -403,15 +403,15 @@
   function finalHTML() {
     var m = message()
     var h = '<div class="qs qs--final" data-step="6">'
-    h += '<h2 class="qs__title" id="qTitle">Сводка готова</h2>'
+    h += '<h2 class="qs__title" id="qTitle">Куда прислать смету?</h2>'
     h += '<div class="final__act">' +
       '<button type="button" class="btn btn--y btn--xl" data-msg="tg"><svg viewBox="0 0 20 20" aria-hidden="true" class="fill"><path d="M17.6 3.2 2.6 9c-.9.4-.9 1.1 0 1.4l3.8 1.2 1.4 4.4c.2.6.4.7.9.3l2.1-1.9 4 3c.7.4 1.2.2 1.4-.7l2.5-11.9c.3-1.1-.4-1.6-1.1-1.3zM7.3 11.4l7.6-4.8-6 5.6-.3 2.7z"/></svg>Отправить в Telegram</button>' +
       '<button type="button" class="btn btn--line btn--xl" data-msg="max">Отправить в MAX</button>' +
       '</div>'
     h += '<a class="final__call" href="' + CFG.TEL + '" data-goal="call_final">Или позвоните: <b>' + CFG.PHONE + '</b></a>'
-    h += '<p class="qs__hint final__hint">По этим ответам посчитаем смету и пришлём в тот же чат. Текст сообщения:</p>'
+    h += '<p class="qs__hint final__hint">Сообщение уже составлено, вот его текст:</p>'
     h += '<div class="bubble" aria-label="Текст сообщения"><span class="bubble__who">Вы → BC-RISE</span><pre>' + esc(m.replace(/\nКод: .*$/, '')) + '</pre></div>'
-    h += '<ol class="next"><li><span>1</span>Вы отправляете сводку</li><li><span>2</span>Если чего-то не хватит, спросим в том же чате</li><li><span>3</span>Присылаем смету <em class="ph">[ПОДТВЕРДИТЬ: через сколько дней]</em></li></ol>'
+    h += '<ol class="next"><li><span>1</span>Вы отправляете сообщение</li><li><span>2</span>Если для сметы чего-то не хватит, спросим в том же чате</li><li><span>3</span>Присылаем смету в этот чат</li></ol>'
     h += '<button type="button" class="restart" id="qRestart">Изменить ответы</button>'
     h += '</div>'
     return h

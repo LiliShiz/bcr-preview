@@ -1,4 +1,4 @@
-/* v11 — квиз-калькулятор в бренде BC-RISE: графит + жёлтый #FFC014.
+/* v15 — квиз-калькулятор в бренде BC-RISE: графит + жёлтый #FFC014.
    Первый экран и финальный призыв — графитовые плоскости, «Из чего строим» — жёлтая плоскость,
    остальное — светлый бетон. Моноширинный шрифт — только для размеров и цифр. */
 
@@ -309,47 +309,55 @@ h1 {
 .sec h2 { font-size: clamp(28px, 6.4vw, 46px); line-height: 1.06; font-weight: 650; letter-spacing: -.034em; text-wrap: balance; max-width: 20ch; }
 .sec__lead { margin-top: 16px; color: var(--muted); font-size: 16.5px; max-width: 40ch; }
 
-/* кто строит */
-.who__grid { display: grid; gap: 28px; margin-top: 32px; }
-.who h2 { max-width: 24ch; }
-.who__text > p { font-size: 17px; line-height: 1.6; color: var(--ink-2); max-width: 56ch; text-wrap: pretty; }
-.who__text > p + p { margin-top: 12px; }
-.rules { list-style: none; margin: 28px 0 0; padding: 0; border-top: 2px solid var(--ink); }
-.rules li { padding: 20px 0; border-bottom: 1px solid var(--line-2); }
-.rules b { font-weight: 620; font-size: 18px; letter-spacing: -.012em; }
-.rules p { margin-top: 6px; color: var(--muted); font-size: 15.5px; line-height: 1.55; max-width: 56ch; }
-.who__ph { margin: 0; }
-.who__ph img { width: 100%; height: auto; border-radius: var(--r-s); background: #D9DBD7; aspect-ratio: 944 / 563; object-fit: cover; }
-.who__ph figcaption { margin-top: 10px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+/* v15: планировка «Дом 100» — светлый бетон */
+.plan__grid { display: grid; gap: 28px; }
+.plan h2 { max-width: 18ch; }
+.rooms { list-style: none; margin: 28px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.rooms li { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line-2); font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+.rooms b { font: 500 15px/1.3 var(--mono); color: var(--ink); letter-spacing: -.01em; white-space: nowrap; }
+.rooms__y b { background: var(--y); padding: 2px 6px; margin-left: -6px; border-radius: 4px; justify-self: start; }
+.plan__fig, .plan__ext { margin: 0; }
+.plan__fig img { width: 100%; height: auto; background: #fff; border-radius: var(--r); padding: 10px; border: 1px solid var(--line); }
+.plan__ext img { width: 100%; height: auto; border-radius: var(--r); background: #D9DBD7; aspect-ratio: 16 / 10; object-fit: cover; }
+.plan figcaption, .spec__note { margin-top: 10px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
 @media (min-width: 960px) {
-  .who__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr); gap: 24px 24px; margin-top: 56px; align-items: start; }
-  .who__text { grid-row: span 2; padding-right: 40px; }
-  .who__ph--a { grid-column: 2 / 4; }
-  .who__ph--b { grid-column: 2 / 4; }
-  .who__ph--b img { aspect-ratio: 2.2 / 1; object-position: 50% 30%; }
+  .plan__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: start; }
+  .plan__text { grid-row: 1; }
+  .plan__ext { grid-column: 1; grid-row: 2; }
+  .plan__fig { grid-column: 2; grid-row: 1 / span 2; }
+  .plan__fig img { padding: 16px; }
 }
-.who__fn { margin-top: 14px; font-size: 13px; line-height: 1.5; }
 
-/* из чего строим — жёлтая плоскость бренда */
-.spec { background: var(--y); color: var(--ink); }
-.spec .sec__lead { color: var(--ink-2); }
-.spec__grid { display: grid; gap: 32px; }
-@media (min-width: 960px) { .spec__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; } }
-.spec__table { border-top: 2px solid var(--ink); }
-.spec__row { display: grid; grid-template-columns: 56px 1fr; grid-template-areas: 'ico k' 'ico v'; column-gap: 16px; row-gap: 2px; padding: 18px 0; border-bottom: 1px solid rgba(27, 29, 32, .28); align-items: center; }
-.spec__ico { grid-area: ico; width: 56px; height: 36px; }
-.spec__ico .g { stroke: var(--ink); stroke-width: 1.2; fill: none; }
-.spec__ico .d { fill: var(--g1); stroke: var(--ink); stroke-width: 1; }
-.spec__ico .t { fill: none; stroke: var(--ink); stroke-width: 1.1; }
-.spec__ico .y { fill: #fff; stroke: var(--ink); stroke-width: 1; }
-.spec__k { grid-area: k; font-size: 14px; font-weight: 600; color: var(--ink-2); }
-.spec__v { grid-area: v; font-size: 17px; line-height: 1.4; font-weight: 540; letter-spacing: -.01em; }
-@media (min-width: 768px) {
-  .spec__row { grid-template-columns: 72px 160px 1fr; grid-template-areas: 'ico k v'; padding: 24px 0; }
-  .spec__ico { width: 64px; height: 40px; }
-  .spec__k { font-size: 15px; }
-  .spec__v { font-size: 19px; }
+/* кто строит — белая плоскость */
+.who { background: var(--card); }
+.who__grid { display: grid; gap: 28px; }
+.who h2 { max-width: 20ch; }
+.rules { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); counter-reset: r; }
+.rules li { padding: 20px 0 20px 48px; border-bottom: 1px solid var(--line-2); position: relative; counter-increment: r; }
+.rules li::before { content: '0' counter(r); position: absolute; left: 0; top: 22px; font: 500 13px/1 var(--mono); color: var(--y-ink); background: var(--y-soft); padding: 5px 6px; border-radius: 4px; }
+.rules b { font-weight: 620; font-size: 18px; letter-spacing: -.012em; line-height: 1.3; display: block; }
+.rules p { margin-top: 6px; color: var(--muted); font-size: 15.5px; line-height: 1.55; max-width: 56ch; }
+.rules a { color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--y); white-space: nowrap; }
+@media (min-width: 960px) {
+  .who__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+  .who__head { position: sticky; top: calc(var(--top-h) + 32px); }
+  .rules li { padding: 24px 0 24px 56px; }
+  .rules li::before { top: 27px; }
 }
+
+/* из чего строим — жёлтая плоскость бренда, этапы визуализациями */
+.spec { background: var(--y); color: var(--ink); }
+.spec .sec__lead { color: var(--ink-2); max-width: 46ch; }
+.spec h2 { max-width: 22ch; }
+.spec__cards { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 22px 12px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 559px) { .scard__v { font-size: 15px; } .scard__k { font-size: 11.5px; } }
+@media (min-width: 560px) { .spec__cards { gap: 22px 16px; } }
+@media (min-width: 960px) { .spec__cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 56px; } }
+.scard { display: flex; flex-direction: column; border-top: 2px solid var(--ink); padding-top: 14px; }
+.scard img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-s); background: rgba(27, 29, 32, .12); }
+.scard__k { margin-top: 14px; font: 500 12.5px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); }
+.scard__v { margin-top: 6px; font-size: 17px; line-height: 1.4; font-weight: 560; letter-spacing: -.01em; }
+.spec__note { color: var(--ink-2); margin-top: 24px; }
 
 /* FAQ */
 .faq__grid { display: grid; gap: 28px; }
