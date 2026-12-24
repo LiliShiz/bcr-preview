@@ -111,6 +111,7 @@
   // Сцена показывает ответы пройденных шагов. «Назад» = откат стройки.
   // Подпись этапа — то, что сцена строит сейчас (события start/done очереди), а не текущий вопрос.
   var h3dEl = $('#h3d')
+  var APP_V = ((document.currentScript && document.currentScript.src) || '').replace(/^[^?]*/, '')
   var scene = null
   var builtLevel = 0      // сколько шагов достроено в сцене: 0..5, 6 = финал
   var SCALE = { a80: Math.sqrt(0.8), a100: 1, a120: Math.sqrt(1.2), a150: Math.sqrt(1.5), other: 1.25 }
@@ -118,7 +119,10 @@
   var STAGE_RU = { mark: 'разметка', dig: 'котлован', yard: 'завоз блока', sand: 'песчаная подушка', xps: 'утеплитель', piles: 'сваи', grill: 'ростверк',
     slab: 'плита', floor: 'перекрытие', walls: 'кладка стен', lintel: 'перемычки', belt: 'армопояс', gable: 'фронтоны', rafters: 'стропила',
     metal: 'кровля', win: 'окна и дверь', plaster: 'фасад', porch: 'крыльцо', deck: 'терраса', lawn: 'газон', path: 'дорожка', fence: 'забор',
-    trees: 'деревья', season: 'сезон', dusk: 'вечер', light: 'свет в окнах' }
+    trees: 'деревья', season: 'сезон', dusk: 'вечер', light: 'свет в окнах', rush: 'ваш дом' }
+  // дом уже стоит, меняются только сезон и свет: «Строим» здесь не пишем
+  var AFTER_BUILD = { season: 1, dusk: 1, light: 1, gold: 1, door: 1, wopen: 1 }
+  var rushing = false   // финал: сцена быстро достраивает дом, подпись не мелькает по этапам
   function fmt1(n) { return n.toFixed(1).replace('.', ',') }
   function answersUpTo(n) {
     var o = {}
@@ -221,17 +225,21 @@
     if (ev.type === 'progress') {
       if (!ev.key) return
       var back = ev.key.charAt(0) === '-', k = back ? ev.key.slice(1) : ev.key
+      if (AFTER_BUILD[k]) { cap.classList.remove('is-building'); return }
       cap.classList.add('is-building')
-      $('#h3dB').textContent = (back ? 'Разбираем · ' : 'Строим · ') + (STAGE_RU[k] || '')
+      if (STAGE_RU[k]) $('#h3dB').textContent = (back ? 'Разбираем · ' : 'Строим · ') + STAGE_RU[k]
       $('#h3dBar').style.transform = 'scaleX(' + Math.max(0.02, Math.min(1, ev.p)).toFixed(3) + ')'
       return
     }
+    if (ev.type === 'rush') { rushing = true; builtLevel = 6; renderCaption(); return }
+    if (rushing && (ev.type === 'start' || ev.type === 'done') && scene && scene.rushing()) return
     if (ev.type === 'start') {   // подпись — этап, который сейчас строится (очередь), а не текущий вопрос
       builtLevel = GROUP_LEVEL[ev.group] || 0
       renderCaption()
       return
     }
     if (ev.type === 'done') {
+      rushing = false
       builtLevel = GROUP_LEVEL[ev.group] || 0
       // финал без сумерек сцена закрывает событием группы «start»: на финале это уже «Ваш дом» (аудит F14)
       if (step >= N && builtLevel === 5) builtLevel = 6
@@ -291,7 +299,8 @@
     var save = navigator.connection && navigator.connection.saveData
     if (!hasWebGL() || save || qs.get('nogl')) { fallback(); return }
     var sc = document.createElement('script')
-    sc.src = 'assets/js/scene3d.js?v=15'
+    // версия — та же, что у app.js в index.html: совпадает с preload, файл качается один раз
+    sc.src = 'assets/js/scene3d.js' + APP_V
     sc.async = true
     sc.onload = function () {
       try {
