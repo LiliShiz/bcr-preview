@@ -411,7 +411,7 @@
     h += '<a class="final__call" href="' + CFG.TEL + '" data-goal="call_final">Или позвоните: <b>' + CFG.PHONE + '</b></a>'
     h += '<p class="qs__hint final__hint">Сообщение уже составлено, вот его текст:</p>'
     h += '<div class="bubble" aria-label="Текст сообщения"><span class="bubble__who">Вы → BC-RISE</span><pre>' + esc(m.replace(/\nКод: .*$/, '')) + '</pre></div>'
-    h += '<ol class="next"><li><span>1</span>Вы отправляете сообщение</li><li><span>2</span>Если для сметы чего-то не хватит, спросим в том же чате</li><li><span>3</span>Присылаем смету в этот чат, бесплатно</li></ol>'
+    h += '<ol class="next"><li><span>1</span>Вы отправляете сообщение</li><li><span>2</span>Если для сметы чего-то не хватит, спросим в том же чате</li><li><span>3</span>Присылаем смету в этот чат</li></ol>'
     h += '<button type="button" class="restart" id="qRestart">Изменить ответы</button>'
     h += '</div>'
     return h
