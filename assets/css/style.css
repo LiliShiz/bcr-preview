@@ -557,15 +557,15 @@ h1 {
    Камера держит ширину кадра при пропорции канваса ≤ 1,579 и высоту — шире: высокие постеры (запас сверху/снизу) тянем
    по ширине, широкие (запас по бокам) — по высоте; центр постера = центр кадра. Вариант по пропорции ставит инлайн-скрипт
    (data-poster), без него — по ширине экрана. Кадр «семья» — до 768 px включительно, как в сцене (famShot). */
-.h3d { background: #8F8B6D url(../img/h3d-poster-d.webp?v=15) center / cover no-repeat; }
-@media (max-width: 959px) { .h3d { background-image: url(../img/h3d-poster-w.webp?v=15); background-size: auto 100%; } }
-@media (max-width: 768px) { .h3d { background-image: url(../img/h3d-poster-m.webp?v=15); background-size: 100% auto; } }
-.h3d[data-poster='d'] { background-image: url(../img/h3d-poster-d.webp?v=15); background-size: 100% 100%; }
-.h3d[data-poster='w'] { background-image: url(../img/h3d-poster-w.webp?v=15); background-size: auto 100%; }
-.h3d[data-poster='mw'] { background-image: url(../img/h3d-poster-mw.webp?v=15); background-size: auto 100%; }
-.h3d[data-poster='m'] { background-image: url(../img/h3d-poster-m.webp?v=15); background-size: 100% auto; }
-.h3d[data-poster='mn'] { background-image: url(../img/h3d-poster-mn.webp?v=15); background-size: 100% auto; }
-.h3d[data-poster='mt'] { background-image: url(../img/h3d-poster-mt.webp?v=15); background-size: 100% auto; }
+.h3d { background: #8F8B6D url(../img/h3d-poster-d.webp?v=16) center / cover no-repeat; }
+@media (max-width: 959px) { .h3d { background-image: url(../img/h3d-poster-w.webp?v=16); background-size: auto 100%; } }
+@media (max-width: 768px) { .h3d { background-image: url(../img/h3d-poster-m.webp?v=16); background-size: 100% auto; } }
+.h3d[data-poster='d'] { background-image: url(../img/h3d-poster-d.webp?v=16); background-size: 100% 100%; }
+.h3d[data-poster='w'] { background-image: url(../img/h3d-poster-w.webp?v=16); background-size: auto 100%; }
+.h3d[data-poster='mw'] { background-image: url(../img/h3d-poster-mw.webp?v=16); background-size: auto 100%; }
+.h3d[data-poster='m'] { background-image: url(../img/h3d-poster-m.webp?v=16); background-size: 100% auto; }
+.h3d[data-poster='mn'] { background-image: url(../img/h3d-poster-mn.webp?v=16); background-size: 100% auto; }
+.h3d[data-poster='mt'] { background-image: url(../img/h3d-poster-mt.webp?v=16); background-size: 100% auto; }
 .h3d__load { display: none; }
 .h3d.is-fallback { background-image: none; }
 /* квиз ждёт сцену (только если 3D ещё не готов к третьему вопросу) */
