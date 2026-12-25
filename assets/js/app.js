@@ -437,6 +437,7 @@
       '<button type="button" class="btn btn--line btn--xl" data-msg="max">Отправить в MAX</button>' +
       '</div>'
     h += '<a class="final__call" href="' + CFG.TEL + '" data-goal="call_final">Или позвоните: <b>' + CFG.PHONE + '</b></a>'
+    h += '<p class="final__pd">Отправляя сообщение, вы\u00a0передаёте ИП\u00a0Власову\u00a0И.\u00a0П. (BC\u2011RISE) ответы и\u00a0данные профиля в\u00a0мессенджере, чтобы мы\u00a0подготовили смету. <a href="privacy.html" target="_blank" rel="noopener">Как\u00a0мы обращаемся с\u00a0данными</a></p>'
     h += '<p class="qs__hint final__hint">Сообщение уже составлено, вот его текст:</p>'
     h += '<div class="bubble" aria-label="Текст сообщения"><span class="bubble__who">Вы → BC-RISE</span><pre>' + esc(typo(m)).replace(/BC-RISE/g, '<span style="white-space:nowrap">BC-RISE</span>') + '</pre></div>'
     h += '<ol class="next"><li><span>1</span>Вы отправляете сообщение</li><li><span>2</span>Если для\u00a0сметы чего-то не\u00a0хватит, мы уточним в\u00a0чате</li><li><span>3</span>Смету присылаем туда\u00a0же</li></ol>'
@@ -737,7 +738,7 @@
     else if (ck !== 'no') {
       var bar = document.createElement('div')
       bar.className = 'cookie'
-      bar.innerHTML = '<p>Считаем посещения через Яндекс Метрику, она использует cookies.</p><button type="button" class="btn btn--y" data-ck="yes">Хорошо</button><button type="button" class="btn btn--line" data-ck="no">Не\u00a0нужно</button>'
+      bar.innerHTML = '<p>Считаем посещения через Яндекс Метрику, она использует cookies. <a href="privacy.html">Подробнее</a></p><button type="button" class="btn btn--y" data-ck="yes">Хорошо</button><button type="button" class="btn btn--line" data-ck="no">Не\u00a0нужно</button>'
       bar.addEventListener('click', function (e) {
         var b = e.target.closest('[data-ck]')
         if (!b) return
